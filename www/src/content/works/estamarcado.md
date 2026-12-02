@@ -5,9 +5,8 @@ description: "Online booking for barbershops, salons and hairdressers. Each shop
 technologies: ["Astro", "Node.js", "AI Agent", "Easy!Appointments"]
 services: ["apps"]
 featured: true
-# NÍTIDA's own product, grouped with Godwit (-2) and Dame Más Gasolina (-1.5)
-# ahead of CINCA (-1); a fraction so nothing else needs renumbering.
-order: -1.25
+# NÍTIDA's own product; recent launch (first shop live 2026-11-30), second after AHBVVC.
+order: -3
 image: "/media/estamarcado.webp"
 backgroundPosition: "0% 0%"
 link: ["https://estamarcado.pt/", "Visit"]

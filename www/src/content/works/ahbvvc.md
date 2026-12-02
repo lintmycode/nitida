@@ -5,9 +5,8 @@ description: "New site for the volunteer fire brigade of Viana do Castelo, found
 technologies: ["Web Design", "WordPress", "Kadence", "Gutenberg"]
 services: ["wordpress"]
 featured: true
-# Launched 2026-12-02; right after CINCA (-1), ahead of OneForma (0),
-# a fraction so nothing else needs renumbering.
-order: -0.5
+# Launched 2026-12-02, the most recent launch: first in the grid.
+order: -4
 image: "/media/ahbvvc.webp"
 backgroundPosition: "0% 0%"
 link: ["https://ahbvvc.com/", "Visit"]
