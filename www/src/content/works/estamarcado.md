@@ -2,7 +2,7 @@
 title: "Está Marcado"
 subtitle: "Product · Booking platform"
 description: "Online booking for barbershops, salons and hairdressers. Each shop gets its own site, and an AI agent that books, moves and cancels appointments in the chat, then answers the owner's \"how's tomorrow looking?\" too."
-technologies: ["Astro", "Node.js", "OpenAI", "Easy!Appointments"]
+technologies: ["Astro", "Node.js", "AI Agent", "Easy!Appointments"]
 services: ["apps"]
 featured: true
 # NÍTIDA's own product, grouped with Godwit (-2) and Dame Más Gasolina (-1.5)
