@@ -5,8 +5,8 @@ description: "Tour booking for WooCommerce. Trip pages, departures and seats, so
 technologies: ["WordPress", "WooCommerce", "PHP"]
 services: ["wordpress", "apps"]
 featured: true
-# NÍTIDA's own product (approved on WordPress.org 2026-11), so it leads the grid
-# ahead of CINCA (-1). No @2x image: the source screenshot is only 1200px wide.
+# NÍTIDA's own product (approved on WordPress.org 2026-11): after the two most recent launches (-4, -3),
+# ahead of CINCA (-1). Shot from the local demo (wp7, :8008), demo bar cropped off.
 order: -2
 image: "/media/godwit.webp"
 backgroundPosition: "0% 0%"
