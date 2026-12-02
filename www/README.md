@@ -35,3 +35,4 @@ npm run build    # static output in dist/
 | 2026-11-24 | Godwit (own WordPress plugin, live on WordPress.org) added to works, first in the grid. |
 | 2026-11-24 | Dame Más Gasolina (own web app) added to works, second after Godwit. |
 | 2026-12-02 | Bombeiros Voluntários de Viana do Castelo (ahbvvc.com, WordPress) added to works, after CINCA. |
+| 2026-12-02 | Está Marcado (own booking platform) added to works, third after Godwit and Dame Más Gasolina. |
