@@ -1,7 +1,7 @@
 ---
 title: "Está Marcado"
 subtitle: "Product · Booking platform"
-description: "Online booking for barbershops, salons and hairdressers. Each shop gets its own site, and an AI agent that books, moves and cancels appointments in the chat, then answers the owner's \"how's tomorrow looking?\" too."
+description: "Online booking for barbershops, salons and hairdressers. Each shop gets its own site, and an AI agent that books, moves and cancels appointments on the site and on WhatsApp, then answers the owner's \"how's tomorrow looking?\" too."
 technologies: ["Astro", "Node.js", "AI Agent", "Easy!Appointments"]
 services: ["apps"]
 featured: true
