@@ -1,7 +1,7 @@
 ---
 title: "Bombeiros Voluntários de Viana do Castelo"
 subtitle: "Association Website"
-description: "New site for the volunteer fire brigade of Viana do Castelo, founded 145 years ago. History, news, events and galleries, plus the ways in: membership, volunteering, cadets and donations, each with its own form."
+description: "New site for the volunteer fire brigade of Viana do Castelo, founded 145 years ago. History, news, events and galleries, plus the ways in: membership, volunteering, cadets and donations."
 technologies: ["Web Design", "WordPress", "Kadence", "Gutenberg"]
 services: ["wordpress"]
 featured: true
