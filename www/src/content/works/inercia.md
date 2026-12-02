@@ -1,7 +1,7 @@
 ---
 title: "INERCIA"
-subtitle: "Climate Solutions Platform"
-description: "Complete digital transformation: brand design, multi-brand catalogue (Jaga, ESBE, CTC, Eurotherm), dealer network and a technical documentation portal."
+subtitle: "Brand Site"
+description: "Brand design and site for INERCIA, a Portuguese heating and cooling distributor: multi-brand catalogue (Jaga, ESBE, CTC, Eurotherm), dealer network and technical documentation."
 technologies: ["Brand Development", "WordPress", "Custom Theme Development"]
 services: ["wordpress", "brand"]
 featured: true
@@ -11,9 +11,9 @@ backgroundPosition: "0% 0%"
 link: ["https://inercia-climatizacao.pt/", "Visit"]
 ---
 
-# INERCIA - Climate Solutions Platform
+# INERCIA - Brand Site
 
-Complete digital transformation for INERCIA, a leading Portuguese climate control solutions provider. We built a comprehensive platform to showcase dealers and their catalogs.
+Brand and website for INERCIA, a Portuguese heating and cooling distributor, with its dealers and their catalogues.
 
 ## Key Features
 
