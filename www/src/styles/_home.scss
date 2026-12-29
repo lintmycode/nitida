@@ -19,6 +19,9 @@
   width: 100%;
   height: 100%;
   display: block;
+  // Cells dissolve into the blue before the stage ends. Recent work continues on
+  // the same blue, so without this they look cut off mid-shape.
+  mask-image: linear-gradient(to top, transparent, #000 180px);
   // Negative z-index (within .home-stage's own stacking context, since it's
   // position:relative) keeps the canvas below the header/hero/status bar,
   // which are plain static-flow content and would otherwise sit *under* an
