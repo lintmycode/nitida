@@ -23,9 +23,10 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
   - Layout also imports `src/styles/global.scss` and renders the footer on every page.
   - Layout also emits Open Graph / Twitter tags on every page: `og:title` and `og:description` come from the props, `og:image` is always `public/og-image.png` (the lime logo at 2x on `--blue`, 1200×630). The URLs are absolute because `site` is set in `astro.config.mjs`.
 - **src/components/Header.astro / Footer.astro**: shared header (with a mobile menu at 640px and below) and footer.
+- **src/components/ContactForm.astro**: the EmailJS enquiry form and its script, shared by Contact (full) and Home (`short`, no needs chips). EmailJS loads on first focus in the form. One per page (fixed ids). Styles in `_contact.scss`.
 - **src/components/RecentWork.astro**: Home's Recent work section (styles in `_home.scss`). Shows works with a `highlight` number, lowest first: the first gets the big card, the rest go two per row, so an odd total looks best. Independent of the /works `order`; needs `image` and `link`.
 - **src/pages/**:
-  - `index.astro`: Home, the life stage (full viewport; the empty space around the hero is intentional, it's where the game shows), then Recent work. The game's canvas is `position: fixed` at `z-index: -1`, so content scrolls over it; don't give `.home-stage` or `.recent` a background.
+  - `index.astro`: Home, the life stage (full viewport; the empty space around the hero is intentional, it's where the game shows), then Recent work and a short contact form. The game's canvas is `position: fixed` at `z-index: -1`, so content scrolls over it; don't give `.home-stage` or `.recent` a background.
   - `services.astro`
   - `works.astro`: card grid, no filters (removed 2026-09-25); each card has `id={slug}` for `/works#slug` links.
   - `about.astro`
@@ -82,7 +83,7 @@ npm run preview    # preview the build
   - `cta_click` (`cta_location`: header/footer/page, `cta_text`): any `a[href="/contact"]`, via a delegated listener in `Layout.astro`.
   - `contact_click` (`method: email`, `cta_location`): `mailto:` links, same listener.
   - `life_control` (`control`: `open_tray` / `spawn_glider` / `set_speed` with `value`): `public/life.js` tray.
-  - `generate_lead` (`method: contact_form`): EmailJS success in `contact.astro`.
+  - `generate_lead` (`method: contact_form`, `form_location`: contact/home): EmailJS success in `ContactForm.astro`.
 - No Consent Mode: without consent, GA gets nothing at all (not even cookieless pings).
 
 ## Technical Notes

@@ -410,3 +410,42 @@ $tray-chip-h: 26px;
     }
   }
 }
+
+// Quick contact, last thing before the footer. The form itself is styled in
+// _contact.scss (ContactForm.astro).
+.home-contact {
+  display: grid;
+  grid-template-columns: 2fr 3fr; // mirrors the big card above: 3fr image, 2fr text
+  gap: 20px;
+  align-items: start;
+  padding-block: 32px 88px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 64px;
+  }
+}
+
+.home-contact__title {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+
+.home-contact__lead {
+  font-size: 17px;
+  line-height: 1.62;
+  max-width: 340px;
+  margin-bottom: 18px;
+}
+
+.home-contact__email {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
