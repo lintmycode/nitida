@@ -3,7 +3,9 @@
 
 .home-stage {
   position: relative; // containing block for the absolute canvas
-  min-height: 100svh;
+  // Short of the full viewport, so Recent work shows at the fold and invites
+  // a scroll. The floor keeps the hero clear of the header on short windows.
+  min-height: max(560px, calc(100svh - 180px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -285,5 +287,133 @@ $tray-chip-h: 26px;
 
   .home-tray__speed input {
     height: 36px;
+  }
+}
+
+// Recent work (RecentWork.astro): one big card, then two per row.
+.recent {
+  padding-block: 44px 64px;
+}
+
+.recent__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.recent__title {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+}
+
+.recent__all {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-underline-offset: 4px;
+}
+
+.recent__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.recent-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  color: #fff;
+  border-radius: var(--radius-8);
+  overflow: hidden;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: var(--panel-hover);
+  }
+}
+
+.recent-card__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 517;
+  object-fit: cover;
+}
+
+.recent-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 22px;
+}
+
+.recent-card__kind,
+.recent-card__link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.recent-card__kind {
+  letter-spacing: 0.1em;
+  color: var(--white-muted);
+}
+
+.recent-card__link {
+  letter-spacing: 0.08em;
+  color: var(--lime);
+}
+
+.recent-card__name {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.recent-card__desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--white-muted);
+  flex: 1; // links line up along the bottom of a row
+}
+
+// Big card: full row, image beside the text.
+@media (min-width: 861px) {
+  .recent-card--lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+
+    .recent-card__image {
+      height: 100%; // follows the text if that ever runs taller
+    }
+
+    .recent-card__body {
+      justify-content: center;
+      gap: 16px;
+      padding: 32px;
+    }
+
+    .recent-card__name {
+      font-size: 32px;
+    }
+
+    .recent-card__desc {
+      flex: none;
+    }
   }
 }

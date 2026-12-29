@@ -1,0 +1,58 @@
+---
+// Home RECENT WORK section, below the life stage: works with a `highlight`
+// number in their frontmatter, lowest first. The first gets the big card, the
+// rest go two per row. Styles in _home.scss.
+import { getCollection } from 'astro:content';
+import { twoXSrc } from '../lib/media.ts';
+
+const buildVersion = Date.now(); // same cache-busting as /works
+
+const works = (await getCollection('works'))
+  .filter(({ data }) => data.highlight !== undefined && data.image && data.link)
+  .sort((a, b) => a.data.highlight! - b.data.highlight!);
+---
+
+{
+  works.length > 0 && (
+    <section class="recent container" aria-labelledby="recent-title">
+      <div class="recent__head">
+        <h2 class="recent__title" id="recent-title">Recent work</h2>
+        <a class="recent__all" href="/works/">ALL WORKS →</a>
+      </div>
+
+      <div class="recent__grid">
+        {works.map(({ data }, i) => {
+          const src = `${data.image}?v=${buildVersion}`;
+          const twoX = twoXSrc(data.image!);
+          return (
+            <a
+              class:list={['recent-card', { 'recent-card--lead': i === 0 }]}
+              href={data.link![0]}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                class="recent-card__image"
+                src={src}
+                srcset={twoX ? `${src} 900w, ${twoX}?v=${buildVersion} 1800w` : undefined}
+                sizes={i === 0 ? '(max-width: 860px) 100vw, 670px' : '(max-width: 860px) 100vw, 546px'}
+                alt={`${data.title} homepage`}
+                width="900"
+                height="517"
+                style={data.backgroundPosition ? `object-position: ${data.backgroundPosition}` : undefined}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <div class="recent-card__body">
+                <span class="recent-card__kind">{data.subtitle}</span>
+                <h3 class="recent-card__name">{data.title}</h3>
+                <p class="recent-card__desc">{data.description}</p>
+                <span class="recent-card__link">{data.link![1]} ↗</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )
+}

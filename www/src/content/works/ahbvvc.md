@@ -10,6 +10,7 @@ order: -4
 image: "/media/ahbvvc.webp"
 backgroundPosition: "0% 0%"
 link: ["https://ahbvvc.com/", "Visit"]
+highlight: 3
 ---
 
 # AHBVVC - Bombeiros Voluntários de Viana do Castelo

@@ -11,6 +11,7 @@ order: -2
 image: "/media/godwit.webp"
 backgroundPosition: "0% 0%"
 link: ["https://wordpress.org/plugins/godwit/", "WordPress.org"]
+highlight: 2
 ---
 
 # Godwit - Tour Booking for WooCommerce

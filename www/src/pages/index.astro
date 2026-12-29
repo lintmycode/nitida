@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import Header from '../components/Header.astro';
+import RecentWork from '../components/RecentWork.astro';
 
 // Mockup 2a. Layout is given `stageHeader` so it skips rendering <Header>
 // itself — we render it here, inside `.home-stage`, so it sits over the
@@ -64,6 +65,8 @@ const buildVersion = Date.now();
       </div>
     </div>
   </div>
+
+  <RecentWork />
 
   <script type="module" src={`/life.js?v=${buildVersion}`}></script>
 </Layout>

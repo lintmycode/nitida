@@ -15,6 +15,9 @@ const worksCollection = defineCollection({
     image: z.string().optional(),
     backgroundPosition: z.string().optional(),
     link: z.array(z.string()).length(2).optional(),
+    // Puts the work in the home page's Recent work section (needs image + link).
+    // Lowest number gets the big card. Independent of the /works `order`.
+    highlight: z.number().optional(),
   }),
 });
 

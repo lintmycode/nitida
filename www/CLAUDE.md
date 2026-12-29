@@ -23,8 +23,9 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
   - Layout also imports `src/styles/global.scss` and renders the footer on every page.
   - Layout also emits Open Graph / Twitter tags on every page: `og:title` and `og:description` come from the props, `og:image` is always `public/og-image.png` (the lime logo at 2x on `--blue`, 1200×630). The URLs are absolute because `site` is set in `astro.config.mjs`.
 - **src/components/Header.astro / Footer.astro**: shared header (with a mobile menu at 640px and below) and footer.
+- **src/components/RecentWork.astro**: Home's Recent work section (styles in `_home.scss`). Shows works with a `highlight` number, lowest first: the first gets the big card, the rest go two per row, so an odd total looks best. Independent of the /works `order`; needs `image` and `link`.
 - **src/pages/**:
-  - `index.astro`: Home, the life stage.
+  - `index.astro`: Home, the life stage (180px short of the viewport, so the next section shows at the fold), then Recent work.
   - `services.astro`
   - `works.astro`: card grid, no filters (removed 2026-09-25); each card has `id={slug}` for `/works#slug` links.
   - `about.astro`
@@ -32,7 +33,7 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
   - `hosting.astro`: Cloudways affiliate page, kept live but not in the nav.
   - `qrn.astro`: WhatsApp redirect.
   - `privacy.astro`: privacy notice, copied from maumarketing.pt/en/privacy (same controller). Linked from the footer's legal line. Differences from MAU: the form's needs are listed, and GA retention is 2 months (GA default). Update it whenever a tracker, form provider or host changes.
-- **src/content/works/*.md**: portfolio entries. The schema is in `src/content/config.ts`: `title`, `subtitle`, `description`, `technologies`, `services` (the filter keys wordpress/shopify/seo/brand/apps), `order`, `image`, `backgroundPosition`, `link`. Entries sort by `order` ascending, and negative numbers are allowed.
+- **src/content/works/*.md**: portfolio entries. The schema is in `src/content/config.ts`: `title`, `subtitle`, `description`, `technologies`, `services` (the filter keys wordpress/shopify/seo/brand/apps), `order`, `image`, `backgroundPosition`, `link`, `highlight` (home page). Entries sort by `order` ascending, and negative numbers are allowed.
 - **src/data/services.ts**: the seven services and the contact form's "needs" list (ends with "Other"). Each card shows its own `kind` tag (CREATE, SELL, RUN…; no numbers). `title` may contain `<br>` to balance titles on two lines (rendered with `set:html`). `proof` links to a Works card by slug, or is `null`, which hides the proof row.
 - **src/lib/media.ts**: `twoXSrc()` finds `<name>@2x.<ext>` next to a `/media` image to build a 2x srcset.
 - **src/styles/**: SCSS compiled by Astro through `sass`.
