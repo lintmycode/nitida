@@ -4,16 +4,14 @@
 // Props:
 // - active: which nav link (if any) is current, gets aria-current + the
 //   persistent underline.
-// - cta: 'project' (default, "START A PROJECT") or 'contact' ("CONTACT"),
-//   per the CTA rule in redesign-spec.md — every CTA goes to /contact.
+// The button reads CONTACT US on every page and goes to /contact/.
 interface Props {
   active?: 'services' | 'works' | 'about' | 'contact' | null;
-  cta?: 'project' | 'contact';
 }
 
-const { active = null, cta = 'project' } = Astro.props;
+const { active = null } = Astro.props;
 
-const ctaLabel = cta === 'contact' ? 'CONTACT' : 'START A PROJECT';
+const ctaLabel = 'CONTACT US';
 
 const links = [
   { key: 'services', href: '/services/', label: 'SERVICES' },

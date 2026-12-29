@@ -7,18 +7,16 @@ import '../styles/global.scss';
 // Props per redesign-spec.md "Layout.astro":
 // - description: new, becomes <meta name="description">.
 // - active: which nav link is current (services|works|about|contact|null).
-// - cta: header CTA label, 'project' (default) or 'contact'.
 // - stageHeader: true only on Home, where the page renders its own header
 //   inside the life-canvas stage; Layout skips rendering <Header> for it.
 interface Props {
   title: string;
   description?: string;
   active?: 'services' | 'works' | 'about' | 'contact' | null;
-  cta?: 'project' | 'contact';
   stageHeader?: boolean;
 }
 
-const { title, description, active = null, cta = 'project', stageHeader = false } = Astro.props;
+const { title, description, active = null, stageHeader = false } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -83,7 +81,7 @@ const { title, description, active = null, cta = 'project', stageHeader = false 
   </script>
 </head>
 <body>
-  {!stageHeader && <Header active={active} cta={cta} />}
+  {!stageHeader && <Header active={active} />}
   <main>
     <slot />
   </main>

@@ -18,7 +18,6 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
   - `title`
   - `description`: meta description.
   - `active`: current nav item.
-  - `cta`: `project`, which shows "START A PROJECT", or `contact`, which shows "CONTACT".
   - `stageHeader`: set on Home only. The page then renders `<Header>` itself, inside the life stage.
   - Layout also imports `src/styles/global.scss` and renders the footer on every page.
   - Layout also emits Open Graph / Twitter tags on every page: `og:title` and `og:description` come from the props, `og:image` is always `public/og-image.png` (the lime logo at 2x on `--blue`, 1200×630). The URLs are absolute because `site` is set in `astro.config.mjs`.
@@ -57,7 +56,7 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
 - Game of Life cells (`--cell`) are always lighter than the ground.
 - Lime (`--lime`) is used only for actions and for accents on dark panels.
 - Fonts: Instrument Sans for prose and headings; Fira Code, uppercase and tracked, for nav, eyebrows, buttons and meta. Form field labels are the exception: sentence-case Instrument Sans, white, for readability.
-- Every CTA goes to `/contact`. Labels are `START A PROJECT` or `CONTACT`, except the Services MORE card, which uses `ASK ABOUT IT` (an invitation to talk, not a project start). No tickets and no call booking.
+- Every CTA goes to `/contact`. The header button is `CONTACT US` on every page; the home hero has `START A PROJECT`. Exception: the Services MORE card uses `ASK ABOUT IT` (an invitation to talk, not a project start). No tickets and no call booking.
 - `--paper` and `--radius-6` are reserved for the phase 2 case studies.
 - `_tokens.scss` also keeps a legacy variable block because `hosting.astro`'s scoped styles still use it. Don't remove it while that page exists.
 
