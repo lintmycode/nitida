@@ -20,11 +20,6 @@ const copy = {
     work: 'SEE THE WORK →',
     services: 'WHAT WE DO',
     project: 'START A PROJECT',
-    life: "CONWAY'S GAME OF LIFE",
-    gen: 'GEN',
-    control: 'CONTROL',
-    close: 'CLOSE ✕',
-    glider: 'SPAWN GLIDER',
     contactTitle: 'Got a project in mind?',
     contactLead: 'A few lines are enough to start. Details can come later.',
   },
@@ -34,11 +29,6 @@ const copy = {
     work: 'VER PROJETOS →',
     services: 'O QUE FAZEMOS',
     project: 'TENHO UM PROJETO',
-    life: 'JOGO DA VIDA, DE CONWAY',
-    gen: 'GERAÇÃO',
-    control: 'CONTROLOS',
-    close: 'FECHAR ✕',
-    glider: 'LANÇAR GLIDER',
     contactTitle: 'Tem um projeto em mente?',
     contactLead: 'Conte-nos em duas linhas. O resto vê-se depois.',
   },
@@ -72,12 +62,13 @@ const copy = {
       </div>
     </div>
 
-    <div class="home-status container">
+    {/* Always in English, on both versions (Nuno's call): it's the game's own UI. */}
+    <div class="home-status container" lang="en">
       <div class="home-status__left">
         <span class="home-status__life">
-          <i class="home-status__dot" aria-hidden="true"></i>{copy.life}
+          <i class="home-status__dot" aria-hidden="true"></i>CONWAY'S GAME OF LIFE
         </span>
-        <span class="home-status__gen">{copy.gen} <b id="life-gen">0</b></span>
+        <span class="home-status__gen">GEN <b id="life-gen">0</b></span>
         {/* Styled as a text link, but stays a <button>: it toggles the tray, it doesn't navigate. */}
         <button
           type="button"
@@ -85,10 +76,10 @@ const copy = {
           class="home-status__toggle"
           aria-expanded="false"
           aria-controls="life-tray"
-          data-open={copy.control}
-          data-close={copy.close}
+          data-open="CONTROL"
+          data-close="CLOSE ✕"
         >
-          {copy.control}
+          CONTROL
         </button>
         <div class="home-tray" id="life-tray">
           {/* Generation speed in ms, like the old site's "Interval (ms)" input.
@@ -97,7 +88,7 @@ const copy = {
             <span>MS</span>
             <input type="number" id="life-speed" value="240" min="10" max="1000" step="10" inputmode="numeric" />
           </label>
-          <button type="button" id="life-glider" class="home-tray__btn">{copy.glider}</button>
+          <button type="button" id="life-glider" class="home-tray__btn">SPAWN GLIDER</button>
         </div>
       </div>
     </div>
