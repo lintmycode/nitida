@@ -3,10 +3,7 @@
 
 .home-stage {
   position: relative; // containing block for the absolute canvas
-  // Nearly the full viewport: the empty space is where the game lives, so keep
-  // it. 100px is just enough for the Recent work title to show at the fold.
-  // The floor keeps the hero clear of the header on short windows.
-  min-height: max(560px, calc(100svh - 100px));
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
