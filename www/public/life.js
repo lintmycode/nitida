@@ -224,8 +224,10 @@ if (canvas) {
   // copy anchored at the bottom, so the lime glider is always in view.
   function spawnGlider() {
     const gx = Math.floor(Math.random() * Math.max(1, cols - 3));
-    const top = Math.floor(rows * 0.1);
-    const span = Math.max(1, Math.floor(rows * 0.35));
+    // The canvas runs past the stage into Recent work, so measure the stage.
+    const stageRows = Math.min(rows, Math.floor(canvas.parentElement.clientHeight / CELL));
+    const top = Math.floor(stageRows * 0.1);
+    const span = Math.max(1, Math.floor(stageRows * 0.35));
     const gy = top + Math.floor(Math.random() * span);
     for (const [dx, dy] of GLIDER) {
       const i = idx((gx + dx) % cols, (gy + dy) % rows);

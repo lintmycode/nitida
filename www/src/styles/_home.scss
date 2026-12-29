@@ -2,6 +2,14 @@
 // bar) fills the viewport; the footer (rendered by Layout) follows after.
 
 .home-stage {
+  // How far the game runs into Recent work: about 30% of that section, which
+  // is ~1100px tall, or ~1650px once its cards stack (860px breakpoint below).
+  --life-spill: 330px;
+
+  @media (max-width: 860px) {
+    --life-spill: 500px;
+  }
+
   position: relative; // containing block for the absolute canvas
   min-height: 100svh;
   display: flex;
@@ -12,19 +20,16 @@
   background: var(--blue); // ground shows through before life.js paints
 }
 
-// How far the game runs into Recent work: down to about the first card.
-$life-spill: 100px;
-
 .home-stage__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: calc(100% + #{$life-spill});
+  height: calc(100% + var(--life-spill));
   display: block;
   // Recent work continues on the same blue, so cells ending with the stage look
-  // cut off mid-shape. The canvas runs past the fold and fades out there,
-  // leaving the hero itself at full strength.
-  mask-image: linear-gradient(to top, transparent, #000 $life-spill);
+  // cut off mid-shape. The canvas runs past the fold, behind the cards,
+  // and fades out over its last stretch.
+  mask-image: linear-gradient(to top, transparent, #000 120px);
   // Negative z-index (within .home-stage's own stacking context, since it's
   // position:relative) keeps the canvas below the header/hero/status bar,
   // which are plain static-flow content and would otherwise sit *under* an
