@@ -11,10 +11,9 @@ ssh-add ~/.ssh/nitida
 git pull
 
 cd www
-export NVM_DIR="$HOME/.nvm"
-source "$NVM_DIR/nvm.sh"
-# Major only: jaws updates Node 22 patch releases, and an exact pin breaks the deploy
-nvm use 22
+# System Node (22 on jaws). The nvm copies were removed from the server on
+# 2026-12-14. Logged so a failed build shows which version it ran on.
+echo "node $(node -v)"
 
 npm install
 npm run build
