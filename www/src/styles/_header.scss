@@ -40,7 +40,9 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
-  padding-bottom: 3px; // 3px gap between text and underline, per README
+  // 3px gap between text and underline, per README. The 4px on top balance
+  // gap + border, so the text itself is centred with the switch and the CTA.
+  padding-block: 4px 3px;
   border-bottom: 1px solid transparent;
   transition: border-color 150ms ease;
 
@@ -61,7 +63,7 @@
   gap: 12px;
 }
 
-// Language switch: PT / EN, current one bold, the other quieter.
+// Language switch: PT / EN, current one in ink like the nav links, the other quieter.
 .site-header__lang {
   display: inline-flex;
   align-items: center;
@@ -90,8 +92,7 @@
   }
 
   .is-on {
-    color: var(--ink);
-    font-weight: 700;
+    color: var(--ink); // same weight as the nav links; the other one is just quieter
   }
 }
 
