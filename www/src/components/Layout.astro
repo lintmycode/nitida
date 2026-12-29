@@ -35,6 +35,8 @@ const { t, alternates } = useLang(Astro.url);
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {description && <meta name="description" content={description}>}
 
+  <!-- Without the query string, so ?utm_… links count as the same page -->
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
   {alternates && (
     <>
       <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)}>

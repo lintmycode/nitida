@@ -44,3 +44,4 @@ npm run build    # static output in dist/
 | 2026-12-29 | Home: Recent work section below the hero (Está Marcado, Godwit, AHBVVC), driven by the new `highlight` field. |
 | 2026-12-29 | Home: Game of Life is a fixed background; short contact form after Recent work, sharing `ContactForm.astro` with the Contact page. |
 | 2026-12-29 | Portuguese version under `/pt/`, with a PT/EN switch in the header. |
+| 2026-12-29 | `/sitemap.xml` (both languages) and canonical tags. |
