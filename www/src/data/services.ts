@@ -109,13 +109,13 @@ const servicesPt: Pick<Service, 'kind' | 'title' | 'line' | 'items'>[] = [
   {
     kind: 'VENDER',
     title: 'Shopify, WooCommerce<br> e lojas online',
-    line: 'Lojas feitas para vender: catálogo, variantes, checkout e a parte chata bem resolvida.',
+    line: 'Lojas feitas para vender: catálogo, variantes, checkout e tudo o que está por trás.',
     items: ['Temas à medida', 'Organização do catálogo', 'Checkout e pós-venda'],
   },
   {
     kind: 'LIGAR',
     title: 'Apps, integrações<br> e processos',
-    line: 'Apps web, portais e a canalização que os liga aos sistemas da empresa.',
+    line: 'Apps web, portais e as integrações com os sistemas da empresa.',
     items: ['Apps web e portais', 'APIs e webhooks', 'Pagamentos, reservas e sincronização de dados'],
   },
   {
@@ -128,13 +128,13 @@ const servicesPt: Pick<Service, 'kind' | 'title' | 'line' | 'items'>[] = [
     kind: 'AUTOMATIZAR',
     title: 'IA no trabalho<br> do dia a dia',
     line: 'IA em problemas concretos: pesquisa, recomendações e aquele trabalho com conteúdos que ninguém quer fazer.',
-    items: ['Pesquisa que perdoa gralhas', 'Motores de recomendação', 'Tratamento de dados com LLM'],
+    items: ['Pesquisa tolerante a erros', 'Motores de recomendação', 'Tratamento de dados com LLM'],
   },
   {
     kind: 'RECUPERAR',
-    title: 'Projetos<br> em apuros',
+    title: 'Recuperação<br> de projetos',
     line: 'Ficou com um projeto a meio, ou com código gerado por IA que ninguém percebe? Pomos isso em condições de ir para o ar.',
-    items: ['Análise do código, com parecer escrito', 'Código arrumado, seguro e sem repetições', 'Deploys sem sustos', 'Continuamos nós ou devolvemos arrumado'],
+    items: ['Análise do código, com parecer escrito', 'Código arrumado, seguro e sem repetições', 'Deploys fiáveis', 'Continuamos nós ou devolvemos arrumado'],
   },
   {
     kind: 'MANTER',
