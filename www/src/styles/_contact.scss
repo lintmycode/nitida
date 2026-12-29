@@ -71,23 +71,24 @@
   margin-bottom: 20px;
 }
 
+// Plain sentence-case labels: the mockup's 10px lime mono capitals were hard
+// to read and made the form look heavy.
 .contact__label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lime);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--white-secondary);
 }
 
 // Shared field chrome for text inputs and textarea.
 .contact__input,
 .contact__textarea {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px; // below 16px iOS zooms the page on focus
   color: #fff;
-  background: var(--ink);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06); // a tint of the card, lighter than solid ink
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-4);
   padding: 12px 13px;
   outline: none;
@@ -95,7 +96,7 @@
   transition: border-color 150ms ease;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.55);
   }
 
   &:focus {
@@ -212,7 +213,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--white-muted);
 }
 
 .contact__status {

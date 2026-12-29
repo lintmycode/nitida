@@ -56,7 +56,7 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
 - Text on blue is always `--ink`. Never put white text directly on the blue.
 - Game of Life cells (`--cell`) are always lighter than the ground.
 - Lime (`--lime`) is used only for actions and for accents on dark panels.
-- Fonts: Instrument Sans for prose and headings; Fira Code, uppercase and tracked, for nav, labels, buttons and meta.
+- Fonts: Instrument Sans for prose and headings; Fira Code, uppercase and tracked, for nav, eyebrows, buttons and meta. Form field labels are the exception: sentence-case Instrument Sans, white, for readability.
 - Every CTA goes to `/contact`. Labels are `START A PROJECT` or `CONTACT`, except the Services MORE card, which uses `ASK ABOUT IT` (an invitation to talk, not a project start). No tickets and no call booking.
 - `--paper` and `--radius-6` are reserved for the phase 2 case studies.
 - `_tokens.scss` also keeps a legacy variable block because `hosting.astro`'s scoped styles still use it. Don't remove it while that page exists.
