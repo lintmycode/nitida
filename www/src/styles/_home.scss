@@ -2,38 +2,22 @@
 // bar) fills the viewport; the footer (rendered by Layout) follows after.
 
 .home-stage {
-  // How far the game runs into Recent work: about 30% of that section, which
-  // is ~1100px tall, or ~1650px once its cards stack (860px breakpoint below).
-  --life-spill: 330px;
-
-  @media (max-width: 860px) {
-    --life-spill: 500px;
-  }
-
-  position: relative; // containing block for the absolute canvas
+  // No background or stacking context here: either would hide the canvas,
+  // which sits at z-index -1 directly above the page ground.
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  // Own stacking context, so the canvas's z-index:-1 stays above the body
-  // background instead of dropping behind it (cells were invisible).
-  isolation: isolate;
-  background: var(--blue); // ground shows through before life.js paints
 }
 
+// Fixed, like a background image: the content scrolls over the game, and the
+// cards and footer cover it with their own grounds.
 .home-stage__canvas {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: calc(100% + var(--life-spill));
+  height: 100lvh; // lvh: no resize when a phone's URL bar collapses on scroll
   display: block;
-  // Recent work continues on the same blue, so cells ending with the stage look
-  // cut off mid-shape. The canvas runs past the fold, behind the cards,
-  // and fades out over its last stretch.
-  mask-image: linear-gradient(to top, transparent, #000 120px);
-  // Negative z-index (within .home-stage's own stacking context, since it's
-  // position:relative) keeps the canvas below the header/hero/status bar,
-  // which are plain static-flow content and would otherwise sit *under* an
-  // absolutely-positioned sibling regardless of DOM order.
   z-index: -1;
 }
 
@@ -301,7 +285,6 @@ $tray-chip-h: 26px;
 
 // Recent work (RecentWork.astro): one big card, then two per row.
 .recent {
-  position: relative; // above the canvas that spills in from the stage
   padding-block: 44px 64px;
 }
 

@@ -25,7 +25,7 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
 - **src/components/Header.astro / Footer.astro**: shared header (with a mobile menu at 640px and below) and footer.
 - **src/components/RecentWork.astro**: Home's Recent work section (styles in `_home.scss`). Shows works with a `highlight` number, lowest first: the first gets the big card, the rest go two per row, so an odd total looks best. Independent of the /works `order`; needs `image` and `link`.
 - **src/pages/**:
-  - `index.astro`: Home, the life stage (full viewport; the canvas runs on behind about 30% of Recent work (`--life-spill`) and fades out there; the empty space around the hero is intentional, it's where the game shows), then Recent work.
+  - `index.astro`: Home, the life stage (full viewport; the empty space around the hero is intentional, it's where the game shows), then Recent work. The game's canvas is `position: fixed` at `z-index: -1`, so content scrolls over it; don't give `.home-stage` or `.recent` a background.
   - `services.astro`
   - `works.astro`: card grid, no filters (removed 2026-09-25); each card has `id={slug}` for `/works#slug` links.
   - `about.astro`
