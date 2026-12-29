@@ -76,7 +76,7 @@ const ui = {
     footer: {
       home: 'NÍTIDA, página inicial',
       tagline: 'Trabalho digital para quem sabe o que quer.',
-      nav: 'Páginas',
+      nav: 'Menu',
       products: 'Produtos',
       connect: 'Contactos',
       services: 'Serviços',
