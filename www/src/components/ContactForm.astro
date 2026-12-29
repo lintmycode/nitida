@@ -10,6 +10,8 @@ interface Props {
 
 const { short = false, location = 'contact' } = Astro.props;
 const showNeeds = !short;
+// The full form already asks "What do you need?", so the same question twice would read oddly.
+const projectLabel = short ? 'How can we help?' : 'The project';
 
 // Slugs for each `needs[]` entry, same order as src/data/services.ts.
 // Used as stable checkbox ids and to support `?need=<slug>` pre-checking a
@@ -74,7 +76,7 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
   )}
 
   <div class="contact__field contact__field--project">
-    <label for="project" class="contact__label">The project</label>
+    <label for="project" class="contact__label">{projectLabel}</label>
     <textarea
       id="project"
       name="project"
