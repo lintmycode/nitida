@@ -59,9 +59,13 @@
 
 .home-hero__actions {
   display: flex;
-  align-items: center;
+  align-items: stretch; // .btn--secondary is 2px shorter than the other two
   gap: 12px;
   flex-wrap: wrap; // no-overflow safety net on narrow screens
+
+  .btn--secondary {
+    background: var(--blue); // keeps the game's cells out from behind the label
+  }
 }
 
 // Status bar — transparent, bottom of the stage.
