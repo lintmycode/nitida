@@ -34,6 +34,7 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
         class="contact__input"
         placeholder="Your name"
         required
+        autofocus={!short /* Contact page only: on Home it would scroll past the hero */}
         aria-describedby="name-error"
       />
       <p class="contact__error" id="name-error" hidden></p>
