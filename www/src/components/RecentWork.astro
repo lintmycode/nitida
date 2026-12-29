@@ -10,7 +10,7 @@ import { twoXSrc } from '../lib/media.ts';
 const { lang, t, href } = useLang(Astro.url);
 const copy = {
   en: { title: 'Recent work', all: 'ALL WORKS →' },
-  pt: { title: 'Trabalhos recentes', all: 'VER TODOS →' },
+  pt: { title: 'Projetos recentes', all: 'VER TODOS →' },
 }[lang];
 
 const buildVersion = Date.now(); // same cache-busting as /works

@@ -14,7 +14,7 @@ Phase 1 (Home, Services, Works, About, Contact) is built. Phase 2 (case study pa
 
 ## Languages
 
-- English at the root, Portuguese (pt-PT, formal "você") under `/pt/` with its own slugs (`/pt/servicos/`, `/pt/trabalhos/`…). The map is `routes` in `src/i18n/index.ts`. `hosting` and `qrn` are English only.
+- English at the root, Portuguese (pt-PT, formal "você") under `/pt/` with its own slugs (`/pt/servicos/`, `/pt/projetos/`…). The map is `routes` in `src/i18n/index.ts`. `hosting` and `qrn` are English only.
 - `src/pages/**` files are one-line wrappers; the real page is in `src/views/`, shared by both languages. The language comes from the URL through `useLang(Astro.url)`.
 - Copy: shared strings (header, footer, form, consent) in `src/i18n/index.ts`; page copy in a `copy = { en, pt }` object at the top of each view; services in `src/data/services.ts` (`servicesPt`, `needsPt`: same order as the English arrays); works in the required `pt:` block of each entry, merged by `src/i18n/works.ts`.
 - The Portuguese is written natively, not translated: same facts as the English, own wording, idioms welcome ("com pés e cabeça", "preso por arames"), sentence-case titles. Don't realign it with the English word for word.

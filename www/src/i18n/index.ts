@@ -11,7 +11,7 @@ export type Lang = 'en' | 'pt';
 export const routes = {
   home: { en: '/', pt: '/pt/' },
   services: { en: '/services/', pt: '/pt/servicos/' },
-  works: { en: '/works/', pt: '/pt/trabalhos/' },
+  works: { en: '/works/', pt: '/pt/projetos/' },
   about: { en: '/about/', pt: '/pt/quem-somos/' },
   contact: { en: '/contact/', pt: '/pt/contacto/' },
   privacy: { en: '/privacy/', pt: '/pt/privacidade/' },
@@ -70,7 +70,7 @@ const ui = {
   pt: {
     htmlLang: 'pt-PT',
     ogLocale: 'pt_PT',
-    nav: { label: 'Principal', services: 'SERVIÇOS', works: 'TRABALHOS', about: 'QUEM SOMOS', menu: 'MENU', contact: 'FALE CONNOSCO' },
+    nav: { label: 'Principal', services: 'SERVIÇOS', works: 'PROJETOS', about: 'QUEM SOMOS', menu: 'MENU', contact: 'FALE CONNOSCO' },
     switchLabel: 'EN, view in English',
     footer: {
       home: 'NÍTIDA, página inicial',
@@ -78,7 +78,7 @@ const ui = {
       nav: 'Páginas',
       connect: 'Contactos',
       services: 'Serviços',
-      works: 'Trabalhos',
+      works: 'Projetos',
       about: 'Quem somos',
       contact: 'Fale connosco',
       privacy: 'Privacidade',
