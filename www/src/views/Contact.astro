@@ -1,0 +1,74 @@
+---
+import Layout from '../components/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { useLang } from '../i18n';
+
+const { lang } = useLang(Astro.url);
+const copy = {
+  en: {
+    metaTitle: 'Contact - NÍTIDA DIGITAL',
+    eyebrow: 'CONTACT',
+    title: 'Tell us about the project.',
+    lead: 'A few lines are enough to start. Details can come later.',
+    direct: 'DIRECT',
+    based: 'BASED',
+    where: 'Portugal (WET/WEST). We work with teams across Europe and the US.',
+  },
+  pt: {
+    metaTitle: 'Contacto - NÍTIDA DIGITAL',
+    eyebrow: 'CONTACTO',
+    title: 'Fale-nos do projeto.',
+    lead: 'Bastam umas linhas para começar. Os detalhes vêm depois.',
+    direct: 'DIRETO',
+    based: 'ONDE ESTAMOS',
+    where: 'Portugal. Trabalhamos com equipas em toda a Europa e nos EUA.',
+  },
+}[lang];
+---
+
+<Layout
+  title={copy.metaTitle}
+  description={copy.title}
+  active="contact"
+>
+  <div class="container container--narrow contact">
+    <div class="contact__intro">
+      <div class="eyebrow contact__eyebrow">{copy.eyebrow}</div>
+      <h1 class="h1 h1--38 contact__h1">{copy.title}</h1>
+      <p class="contact__reply">{copy.lead}</p>
+    </div>
+
+    <div class="contact__grid">
+      <div class="contact__form-card">
+        <ContactForm />
+      </div>
+
+      <div class="contact__side">
+        <div class="contact__side-card">
+          <div class="contact__side-heading">{copy.direct}</div>
+          <a href="mailto:info@nitida.pt" class="contact__side-link contact__side-link--lime">info@nitida.pt</a>
+          <a
+            href="https://linkedin.com/in/nunomp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact__side-link"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="https://github.com/lintmycode"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact__side-link"
+          >
+            GitHub ↗
+          </a>
+        </div>
+        <div class="contact__side-card">
+          <div class="contact__side-heading">{copy.based}</div>
+          <p class="contact__side-text">{copy.where}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

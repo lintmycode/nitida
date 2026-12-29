@@ -4,29 +4,31 @@
 // Props:
 // - active: which nav link (if any) is current, gets aria-current + the
 //   persistent underline.
-// The button reads CONTACT US on every page and goes to /contact/.
+// The button is the same on every page: CONTACT US → the contact page.
+import { useLang } from '../i18n';
+
 interface Props {
   active?: 'services' | 'works' | 'about' | 'contact' | null;
 }
 
 const { active = null } = Astro.props;
 
-const ctaLabel = 'CONTACT US';
+const { t, href, other, switchHref } = useLang(Astro.url);
 
 const links = [
-  { key: 'services', href: '/services/', label: 'SERVICES' },
-  { key: 'works', href: '/works/', label: 'WORKS' },
-  { key: 'about', href: '/about/', label: 'ABOUT' },
+  { key: 'services', href: href('services'), label: t.nav.services },
+  { key: 'works', href: href('works'), label: t.nav.works },
+  { key: 'about', href: href('about'), label: t.nav.about },
 ];
 ---
 
 <header class="site-header">
   <div class="container site-header__row">
-    <a href="/" class="site-header__logo">
+    <a href={href('home')} class="site-header__logo">
       <img src="/logo-lime.png" alt="NÍTIDA" width="36" height="62" />
     </a>
 
-    <nav class="site-header__nav" id="site-nav" aria-label="Primary">
+    <nav class="site-header__nav" id="site-nav" aria-label={t.nav.label}>
       {
         links.map((link) => (
           <a
@@ -38,9 +40,19 @@ const links = [
           </a>
         ))
       }
+      <a
+        href={switchHref}
+        class="site-header__link site-header__lang"
+        hreflang={other}
+        lang={other}
+        aria-label={t.switchTo.label}
+        data-set-lang={other}
+      >
+        {t.switchTo.short}
+      </a>
       {/* Mobile-only copy of the header CTA: on phones the CTA lives in the
           menu panel instead of the header row (see _header.scss). */}
-      <a href="/contact/" class="btn btn--primary site-header__nav-cta">{ctaLabel}</a>
+      <a href={href('contact')} class="btn btn--primary site-header__nav-cta">{t.nav.contact}</a>
     </nav>
 
     <div class="site-header__actions">
@@ -51,9 +63,9 @@ const links = [
         aria-expanded="false"
         aria-controls="site-nav"
       >
-        MENU
+        {t.nav.menu}
       </button>
-      <a href="/contact/" class="btn btn--primary site-header__cta">{ctaLabel}</a>
+      <a href={href('contact')} class="btn btn--primary site-header__cta">{t.nav.contact}</a>
     </div>
   </div>
 </header>

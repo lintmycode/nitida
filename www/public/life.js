@@ -240,7 +240,7 @@ if (canvas) {
     if (!tray || !toggleBtn) return;
     tray.classList.toggle('is-open', open);
     toggleBtn.setAttribute('aria-expanded', String(open));
-    toggleBtn.textContent = open ? 'CLOSE ✕' : 'CONTROL';
+    toggleBtn.textContent = open ? toggleBtn.dataset.close : toggleBtn.dataset.open;
   }
 
   // GA: one `life_control` event per tray interaction (`control` says which).

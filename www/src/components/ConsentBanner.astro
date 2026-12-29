@@ -8,15 +8,18 @@
 // Event calls elsewhere (Layout click tracking, life.js, contact.astro) use
 // window.gtag?.(), so they're silently dropped until consent is given.
 // Styles: src/styles/_consent.scss.
+import { useLang } from '../i18n';
+
+const { t, href } = useLang(Astro.url);
 const GA_ID = 'G-2JX2904MC2';
 const enabled = import.meta.env.PROD;
 ---
 
 <div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
-  <p>Cookies? Only Google Analytics, so we know whether this works. No advertising. <a href="/privacy/">Learn more</a></p>
+  <p>{t.consent.text} <a href={href('privacy')}>{t.consent.more}</a></p>
   <div class="consent__actions">
-    <button type="button" class="btn btn--secondary btn--on-dark" data-consent="denied">Decline</button>
-    <button type="button" class="btn btn--primary" data-consent="granted">Accept</button>
+    <button type="button" class="btn btn--secondary btn--on-dark" data-consent="denied">{t.consent.decline}</button>
+    <button type="button" class="btn btn--primary" data-consent="granted">{t.consent.accept}</button>
   </div>
 </div>
 

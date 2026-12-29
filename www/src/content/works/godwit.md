@@ -3,6 +3,9 @@ title: "Godwit"
 subtitle: "Product · WordPress plugin"
 description: "Tour booking for WooCommerce. Trip pages, departures and seats, sold in the operator's own store with no platform taking a cut. Free on WordPress.org, Pro for the busy ones."
 technologies: ["WordPress", "WooCommerce", "PHP"]
+pt:
+  subtitle: "Produto · Plugin WordPress"
+  description: "Reservas de viagens para WooCommerce. Páginas de viagem, partidas e lugares, vendidos na loja do próprio operador, sem plataformas a cobrar comissão. Grátis no WordPress.org, Pro para quem tem mais movimento."
 services: ["wordpress", "apps"]
 featured: true
 # NÍTIDA's own product (approved on WordPress.org 2026-11): after the two most recent launches (-4, -3),

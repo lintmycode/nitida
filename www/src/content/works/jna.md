@@ -3,6 +3,9 @@ title: "Júlia Neves Advogada"
 subtitle: "Law Practice Landing Page"
 description: "Conversion-focused landing page for a Portuguese law practice, with on-page SEO and structured data built in to attract clients organically."
 technologies: ["Landing page", "SEO"]
+pt:
+  subtitle: "Landing page de advocacia"
+  description: "Landing page para um escritório de advocacia português, pensada para gerar contactos, com SEO e dados estruturados de raiz para atrair clientes de forma orgânica."
 services: ["seo"]
 featured: true
 order: 7

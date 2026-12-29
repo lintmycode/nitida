@@ -1,0 +1,109 @@
+---
+import Layout from '../components/Layout.astro';
+import { useLang } from '../i18n';
+
+const { lang } = useLang(Astro.url);
+const copy = {
+  en: {
+    metaTitle: 'About - NÍTIDA DIGITAL',
+    description: 'A small studio in Portugal that builds for clients around the world: ten years of WordPress, Shopify and web work, still maintained after launch.',
+    eyebrow: 'ABOUT NÍTIDA',
+    title: 'A small studio in Portugal that builds for clients around the world.',
+    lead: "Ten years as NÍTIDA, twenty in the trade. WordPress and Shopify done properly, integrations that hold, and work we're still maintaining years after launch.",
+    principles: [
+      {
+        tag: 'FOCUS',
+        title: 'Simple by design',
+        body: 'A few projects at a time, each with full attention. Spec it accurately, build it right, deliver it fast.',
+      },
+      {
+        tag: 'TECH',
+        title: 'Trendless',
+        body: 'We know the stack behind the latest shiny thing. Odds are we built something like it years ago.',
+      },
+      {
+        tag: 'SOLID',
+        title: 'Longevity',
+        body: 'Clean code, sane updates, no fragile hacks. Built to still work in ten years. So are we.',
+      },
+    ],
+    gridTitle: 'About that grid on the homepage',
+    grid: [
+      "Conway's Game of Life: a grid of cells, four simple rules, and complex outcomes that keep growing. The patterns never repeat. The homepage is never the same twice. Neither are the projects.",
+      "A reminder that simple systems, built well, go a long way. Also, it's fun to watch.",
+    ],
+  },
+  pt: {
+    metaTitle: 'Sobre - NÍTIDA DIGITAL',
+    description: 'Um pequeno estúdio em Portugal que trabalha para clientes de todo o mundo: dez anos de WordPress, Shopify e web, com manutenção depois do lançamento.',
+    eyebrow: 'SOBRE A NÍTIDA',
+    title: 'Um pequeno estúdio em Portugal que trabalha para clientes de todo o mundo.',
+    lead: 'Dez anos como NÍTIDA, vinte no ofício. WordPress e Shopify bem feitos, integrações que aguentam e trabalhos que continuamos a manter anos depois do lançamento.',
+    principles: [
+      {
+        tag: 'FOCO',
+        title: 'Simples por princípio',
+        body: 'Poucos projetos de cada vez, cada um com atenção total. Especificar com rigor, construir bem, entregar depressa.',
+      },
+      {
+        tag: 'TECNOLOGIA',
+        title: 'Sem modas',
+        body: 'Conhecemos a tecnologia por trás da última novidade. O mais provável é termos feito algo parecido há anos.',
+      },
+      {
+        tag: 'SOLIDEZ',
+        title: 'Longevidade',
+        body: 'Código limpo, atualizações sensatas, sem remendos frágeis. Feito para ainda funcionar daqui a dez anos. Tal como nós.',
+      },
+    ],
+    gridTitle: 'Sobre aquela grelha na página inicial',
+    grid: [
+      'O Jogo da Vida de Conway: uma grelha de células, quatro regras simples e resultados complexos que não param de crescer. Os padrões nunca se repetem. A página inicial nunca é igual duas vezes. Os projetos também não.',
+      'Serve para lembrar que sistemas simples, bem construídos, vão longe. E é divertido de ver.',
+    ],
+  },
+}[lang];
+---
+
+<Layout
+  title={copy.metaTitle}
+  description={copy.description}
+  active="about"
+>
+  <div class="container container--narrow about">
+    <section class="about-intro">
+      <p class="eyebrow about-intro__eyebrow">{copy.eyebrow}</p>
+      <h1 class="h1 h1--40 about-intro__title">
+        {copy.title}
+      </h1>
+      <p class="about-intro__lead">
+        {copy.lead}
+      </p>
+    </section>
+
+    <div class="about-principles">
+      {
+        copy.principles.map((p) => (
+          <div class="about-principles__card">
+            <div class="about-principles__tag">{p.tag}</div>
+            <h3 class="about-principles__title">{p.title}</h3>
+            <p class="about-principles__body">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="about-grid-box">
+      {
+        /* Decorative echo of the homepage's Game of Life grid; the copy
+           beside it explains the reference, so the square itself carries
+           no information for assistive tech. */
+      }
+      <div class="about-grid-box__square" aria-hidden="true"></div>
+      <div class="about-grid-box__text">
+        <h3>{copy.gridTitle}</h3>
+        {copy.grid.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+  </div>
+</Layout>

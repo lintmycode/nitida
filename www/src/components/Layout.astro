@@ -3,6 +3,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ConsentBanner from './ConsentBanner.astro';
 import '../styles/global.scss';
+import { useLang } from '../i18n';
 
 // Props per redesign-spec.md "Layout.astro":
 // - description: new, becomes <meta name="description">.
@@ -17,10 +18,11 @@ interface Props {
 }
 
 const { title, description, active = null, stageHeader = false } = Astro.props;
+const { t, alternates } = useLang(Astro.url);
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={t.htmlLang}>
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -33,10 +35,19 @@ const { title, description, active = null, stageHeader = false } = Astro.props;
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {description && <meta name="description" content={description}>}
 
+  {alternates && (
+    <>
+      <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)}>
+      <link rel="alternate" hreflang="pt" href={new URL(alternates.pt, Astro.site)}>
+      <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)}>
+    </>
+  )}
+
   <!-- Social preview: one shared image for every page (logo on the site blue,
        1200x630). Crawlers need absolute URLs, hence `site` in astro.config. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NÍTIDA">
+  <meta property="og:locale" content={t.ogLocale}>
   <meta property="og:title" content={title}>
   {description && <meta property="og:description" content={description}>}
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
@@ -63,7 +74,7 @@ const { title, description, active = null, stageHeader = false } = Astro.props;
       const href = link.getAttribute('href') ?? '';
       const where = link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'page';
       // Links end in a slash since 2026-11-09 (nginx 301s /contact → /contact/); accept both.
-      if (href === '/contact/' || href === '/contact') {
+      if (['/contact/', '/contact', '/pt/contacto/'].includes(href)) {
         window.gtag?.('event', 'cta_click', {
           cta_location: where,
           cta_text: link.textContent?.trim(),
@@ -71,6 +82,15 @@ const { title, description, active = null, stageHeader = false } = Astro.props;
       } else if (href.startsWith('mailto:')) {
         window.gtag?.('event', 'contact_click', { method: 'email', cta_location: where });
       }
+    });
+  </script>
+
+  <script>
+    // Language switch: remember the choice, so nginx stops sending visitors in
+    // Portugal from / to /pt/ (jaws vhost `nitida`). Set only on this click.
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest?.('a[data-set-lang]') as HTMLAnchorElement | null;
+      if (link) document.cookie = `lang=${link.dataset.setLang}; path=/; max-age=31536000; samesite=lax`;
     });
   </script>
 

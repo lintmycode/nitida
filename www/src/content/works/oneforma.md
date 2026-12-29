@@ -3,6 +3,10 @@ title: "OneForma"
 subtitle: "Expert Marketplace Platform"
 description: "Expert marketplace for Centific, a US multinational, built pixel-perfect from the client's Figma designs: project matching across 40+ expert domains, application workflows and a global expert community."
 technologies: ["Figma to WordPress", "Custom Theme Development"]
+pt:
+  subtitle: "Marketplace de especialistas"
+  description: "Marketplace de especialistas para a Centific, uma multinacional americana, construído ao pixel a partir dos designs do cliente em Figma: projetos em mais de 40 áreas, processos de candidatura e uma comunidade global de especialistas."
+  technologies: ["Figma para WordPress", "Tema à medida"]
 services: ["wordpress", "apps"]
 featured: true
 order: 0

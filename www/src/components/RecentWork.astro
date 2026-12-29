@@ -3,25 +3,34 @@
 // number in their frontmatter, lowest first. The first gets the big card, the
 // rest go two per row. Styles in _home.scss.
 import { getCollection } from 'astro:content';
+import { useLang } from '../i18n';
+import { localizeWork } from '../i18n/works';
 import { twoXSrc } from '../lib/media.ts';
+
+const { lang, t, href } = useLang(Astro.url);
+const copy = {
+  en: { title: 'Recent work', all: 'ALL WORKS →' },
+  pt: { title: 'Trabalhos recentes', all: 'TODOS OS TRABALHOS →' },
+}[lang];
 
 const buildVersion = Date.now(); // same cache-busting as /works
 
 const works = (await getCollection('works'))
   .filter(({ data }) => data.highlight !== undefined && data.image && data.link)
-  .sort((a, b) => a.data.highlight! - b.data.highlight!);
+  .sort((a, b) => a.data.highlight! - b.data.highlight!)
+  .map((work) => localizeWork(work.data, lang));
 ---
 
 {
   works.length > 0 && (
     <section class="recent container" aria-labelledby="recent-title">
       <div class="recent__head">
-        <h2 class="recent__title" id="recent-title">Recent work</h2>
-        <a class="recent__all" href="/works/">ALL WORKS →</a>
+        <h2 class="recent__title" id="recent-title">{copy.title}</h2>
+        <a class="recent__all" href={href('works')}>{copy.all}</a>
       </div>
 
       <div class="recent__grid">
-        {works.map(({ data }, i) => {
+        {works.map((data, i) => {
           const src = `${data.image}?v=${buildVersion}`;
           const twoX = twoXSrc(data.image!);
           return (
@@ -36,7 +45,7 @@ const works = (await getCollection('works'))
                 src={src}
                 srcset={twoX ? `${src} 900w, ${twoX}?v=${buildVersion} 1800w` : undefined}
                 sizes={i === 0 ? '(max-width: 860px) 100vw, 670px' : '(max-width: 860px) 100vw, 546px'}
-                alt={`${data.title} homepage`}
+                alt={t.homepageOf(data.title)}
                 width="900"
                 height="517"
                 style={data.backgroundPosition ? `object-position: ${data.backgroundPosition}` : undefined}

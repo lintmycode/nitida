@@ -1,0 +1,133 @@
+// Languages: English at the root, Portuguese (pt-PT) under /pt/ with its own
+// slugs. The language of a page comes from its URL, so components call
+// useLang(Astro.url) instead of passing a prop around.
+//
+// Shared strings (header, footer, form, consent) live here; copy used by a
+// single page lives in that page's file in src/views/.
+
+export type Lang = 'en' | 'pt';
+
+// Every page that exists in both languages. Hosting and qrn are English only.
+export const routes = {
+  home: { en: '/', pt: '/pt/' },
+  services: { en: '/services/', pt: '/pt/servicos/' },
+  works: { en: '/works/', pt: '/pt/trabalhos/' },
+  about: { en: '/about/', pt: '/pt/sobre/' },
+  contact: { en: '/contact/', pt: '/pt/contacto/' },
+  privacy: { en: '/privacy/', pt: '/pt/privacidade/' },
+} as const;
+
+export type Route = keyof typeof routes;
+
+const ui = {
+  en: {
+    htmlLang: 'en',
+    ogLocale: 'en_GB',
+    nav: { label: 'Primary', services: 'SERVICES', works: 'WORKS', about: 'ABOUT', menu: 'MENU', contact: 'CONTACT US' },
+    // The switch shows the other language, written in that language.
+    switchTo: { short: 'PT', label: 'Ver em português' },
+    footer: {
+      home: 'NÍTIDA home',
+      tagline: 'Digital work for clients with a vision.',
+      nav: 'Nav',
+      connect: 'Connect',
+      services: 'Services',
+      works: 'Works',
+      about: 'About',
+      contact: 'Contact',
+      privacy: 'Privacy',
+    },
+    consent: {
+      text: 'Cookies? Only Google Analytics, so we know whether this works. No advertising.',
+      more: 'Learn more',
+      decline: 'Decline',
+      accept: 'Accept',
+    },
+    form: {
+      name: 'Name',
+      namePlaceholder: 'Your name',
+      email: 'Email',
+      emailPlaceholder: 'you@company.com',
+      needs: 'What do you need?',
+      project: 'The project',
+      projectPlaceholder: "What it is, who it's for, and what's in the way.",
+      help: 'How can we help?',
+      helpPlaceholder: 'A new site, an app, something that needs fixing?',
+      submit: 'SEND ENQUIRY →',
+      smallPrint: 'NO NEWSLETTER. NO SPAM.',
+      // Read by the form's script through data-strings.
+      script: {
+        nameMissing: 'Enter your name.',
+        emailMissing: 'Enter your email.',
+        emailInvalid: 'Enter a valid email address.',
+        projectMissing: 'Add a few words about the project.',
+        sending: 'SENDING…',
+        sent: 'Message sent. Talk soon.',
+        failed: 'Failed to send. Please try again, or email info@nitida.pt directly.',
+      },
+    },
+    homepageOf: (title: string) => `${title} homepage`,
+  },
+  pt: {
+    htmlLang: 'pt-PT',
+    ogLocale: 'pt_PT',
+    nav: { label: 'Principal', services: 'SERVIÇOS', works: 'TRABALHOS', about: 'SOBRE', menu: 'MENU', contact: 'CONTACTE-NOS' },
+    switchTo: { short: 'EN', label: 'View in English' },
+    footer: {
+      home: 'NÍTIDA, página inicial',
+      tagline: 'Trabalho digital para clientes com visão.',
+      nav: 'Navegação',
+      connect: 'Contactos',
+      services: 'Serviços',
+      works: 'Trabalhos',
+      about: 'Sobre',
+      contact: 'Contacto',
+      privacy: 'Privacidade',
+    },
+    consent: {
+      text: 'Cookies? Só o Google Analytics, para sabermos se isto funciona. Sem publicidade.',
+      more: 'Saber mais',
+      decline: 'Recusar',
+      accept: 'Aceitar',
+    },
+    form: {
+      name: 'Nome',
+      namePlaceholder: 'O seu nome',
+      email: 'Email',
+      emailPlaceholder: 'nome@empresa.pt',
+      needs: 'Do que precisa?',
+      project: 'O projeto',
+      projectPlaceholder: 'O que é, para quem é e o que está a atrapalhar.',
+      help: 'Como podemos ajudar?',
+      helpPlaceholder: 'Um site novo, uma app, algo que precisa de arranjo?',
+      submit: 'ENVIAR PEDIDO →',
+      smallPrint: 'SEM NEWSLETTER. SEM SPAM.',
+      script: {
+        nameMissing: 'Escreva o seu nome.',
+        emailMissing: 'Escreva o seu email.',
+        emailInvalid: 'Escreva um email válido.',
+        projectMissing: 'Escreva umas palavras sobre o projeto.',
+        sending: 'A ENVIAR…',
+        sent: 'Mensagem enviada. Falamos em breve.',
+        failed: 'Não foi possível enviar. Tente de novo ou escreva para info@nitida.pt.',
+      },
+    },
+    homepageOf: (title: string) => `Página inicial de ${title}`,
+  },
+};
+
+export function useLang(url: URL) {
+  const lang: Lang = /^\/pt(\/|$)/.test(url.pathname) ? 'pt' : 'en';
+  const other: Lang = lang === 'pt' ? 'en' : 'pt';
+  const path = url.pathname.replace(/\/?$/, '/');
+  const route = (Object.keys(routes) as Route[]).find((r) => routes[r][lang] === path);
+  return {
+    lang,
+    other,
+    t: ui[lang],
+    href: (r: Route) => routes[r][lang],
+    // null on pages with no translation
+    alternates: route ? routes[route] : null,
+    switchHref: routes[route ?? 'home'][other],
+  };
+}

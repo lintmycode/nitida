@@ -3,6 +3,9 @@ title: "Bombeiros Voluntários de Viana do Castelo"
 subtitle: "Association Website"
 description: "New site for the volunteer fire brigade of Viana do Castelo, founded 145 years ago. History, news, events and galleries, plus the ways in: membership, volunteering, cadets and donations."
 technologies: ["Web Design", "WordPress", "Kadence", "Gutenberg"]
+pt:
+  subtitle: "Site de associação"
+  description: "Novo site dos Bombeiros Voluntários de Viana do Castelo, fundados há 145 anos. História, notícias, eventos e galerias, e as formas de participar: ser sócio, voluntariado, cadetes e donativos."
 services: ["wordpress"]
 featured: true
 # Launched 2026-12-02, the most recent launch: first in the grid.

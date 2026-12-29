@@ -3,6 +3,10 @@ title: "Assistência Prisminfinito"
 subtitle: "Support Portal"
 description: "Dedicated support and repair portal handling service requests, warranty claims and technical assistance, separate from the main brand site."
 technologies: ["WordPress", "Custom Theme Development"]
+pt:
+  subtitle: "Portal de assistência"
+  description: "Portal dedicado à assistência e reparação: pedidos de serviço, garantias e apoio técnico, separado do site principal da marca."
+  technologies: ["WordPress", "Tema à medida"]
 services: ["wordpress"]
 featured: true
 order: 6

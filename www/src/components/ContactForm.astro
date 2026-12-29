@@ -1,7 +1,8 @@
 ---
 // Enquiry form, used on Contact (full) and Home (`short`: no needs chips).
 // One per page: the field ids are fixed. Styles in _contact.scss.
-import { needs } from '../data/services';
+import { needs, needsPt } from '../data/services';
+import { useLang } from '../i18n';
 
 interface Props {
   short?: boolean;
@@ -9,12 +10,16 @@ interface Props {
 }
 
 const { short = false, location = 'contact' } = Astro.props;
+const { lang, t } = useLang(Astro.url);
+const f = t.form;
 const showNeeds = !short;
+// Labels are translated; the submitted values stay in English for the inbox.
+const needLabels = lang === 'pt' ? needsPt : needs;
 // The full form already asks "What do you need?", so the same question twice would read oddly.
-const projectLabel = short ? 'How can we help?' : 'The project';
+const projectLabel = short ? f.help : f.project;
 const projectPlaceholder = short
-  ? "A new site, an app, something that needs fixing?"
-  : "What it is, who it's for, and what's in the way.";
+  ? f.helpPlaceholder
+  : f.projectPlaceholder;
 
 // Slugs for each `needs[]` entry, same order as src/data/services.ts.
 // Used as stable checkbox ids and to support `?need=<slug>` pre-checking a
@@ -23,16 +28,16 @@ const projectPlaceholder = short
 const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care', 'other'];
 ---
 
-<form id="contact-form" data-location={location} novalidate>
+<form id="contact-form" data-location={location} data-strings={JSON.stringify(f.script)} novalidate>
   <div class="contact__row contact__row--2">
     <div class="contact__field">
-      <label for="name" class="contact__label">Name</label>
+      <label for="name" class="contact__label">{f.name}</label>
       <input
         type="text"
         id="name"
         name="name"
         class="contact__input"
-        placeholder="Your name"
+        placeholder={f.namePlaceholder}
         required
         autofocus={!short /* Contact page only: on Home it would scroll past the hero */}
         aria-describedby="name-error"
@@ -40,13 +45,13 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
       <p class="contact__error" id="name-error" hidden></p>
     </div>
     <div class="contact__field">
-      <label for="email" class="contact__label">Email</label>
+      <label for="email" class="contact__label">{f.email}</label>
       <input
         type="email"
         id="email"
         name="email"
         class="contact__input"
-        placeholder="you@company.com"
+        placeholder={f.emailPlaceholder}
         required
         aria-describedby="email-error"
       />
@@ -56,7 +61,7 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
 
   {showNeeds && (
     <div class="contact__field contact__field--needs">
-      <span class="contact__label">What do you need?</span>
+      <span class="contact__label">{f.needs}</span>
       <div class="contact__chips">
         {
           needs.map((need, i) => (
@@ -70,7 +75,7 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
                 data-slug={needSlugs[i]}
               />
               <label for={`need-${needSlugs[i]}`} class="contact__chip-label">
-                {need}
+                {needLabels[i]}
               </label>
             </div>
           ))
@@ -94,9 +99,9 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
 
   <div class="contact__submit-row">
     <button type="submit" class="btn btn--primary contact__submit" id="contact-submit">
-      <span class="contact__submit-label">SEND ENQUIRY →</span>
+      <span class="contact__submit-label">{f.submit}</span>
     </button>
-    <span class="contact__small-print">NO NEWSLETTER. NO SPAM.</span>
+    <span class="contact__small-print">{f.smallPrint}</span>
   </div>
 
   <p class="contact__status" id="contact-status" aria-live="polite"></p>
@@ -113,6 +118,8 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
   const submitBtn = document.getElementById('contact-submit');
   const submitLabel = submitBtn?.querySelector('.contact__submit-label');
   const statusEl = document.getElementById('contact-status');
+  const strings = JSON.parse(form?.dataset.strings ?? '{}'); // src/i18n, form.script
+  const submitText = submitLabel?.textContent;
 
   // A Services-page CTA can link here with ?need=care to pre-check the
   // matching "What do you need?" chip (spec: "?need=care pre-checks
@@ -183,12 +190,12 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const nameValid = validateField(nameField, { missing: 'Enter your name.' });
+      const nameValid = validateField(nameField, { missing: strings.nameMissing });
       const emailValid = validateField(emailField, {
-        missing: 'Enter your email.',
-        invalid: 'Enter a valid email address.',
+        missing: strings.emailMissing,
+        invalid: strings.emailInvalid,
       });
-      const projectValid = validateField(projectField, { missing: 'Add a few words about the project.' });
+      const projectValid = validateField(projectField, { missing: strings.projectMissing });
 
       if (!nameValid || !emailValid || !projectValid) {
         // Focus the first invalid field so it's announced/visible.
@@ -208,7 +215,7 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
         : projectField.value;
 
       submitBtn.setAttribute('disabled', 'true');
-      submitLabel.textContent = 'SENDING…';
+      submitLabel.textContent = strings.sending;
       statusEl.textContent = '';
       statusEl.removeAttribute('data-state');
 
@@ -222,7 +229,7 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
         });
 
         if (result.status === 200) {
-          statusEl.textContent = 'Message sent. Talk soon.';
+          statusEl.textContent = strings.sent;
           statusEl.setAttribute('data-state', 'success');
           // GA key event; EmailJS submits by AJAX, which GA's own form_submit misses.
           window.gtag?.('event', 'generate_lead', {
@@ -235,11 +242,11 @@ const needSlugs = ['wordpress', 'shopify', 'app', 'seo', 'ai', 'rescue', 'care',
         }
       } catch (error) {
         console.error('EmailJS error:', error);
-        statusEl.textContent = 'Failed to send. Please try again, or email info@nitida.pt directly.';
+        statusEl.textContent = strings.failed;
         statusEl.setAttribute('data-state', 'error');
       } finally {
         submitBtn.removeAttribute('disabled');
-        submitLabel.textContent = 'SEND ENQUIRY →';
+        submitLabel.textContent = submitText;
       }
     });
   }

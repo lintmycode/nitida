@@ -2,6 +2,8 @@
 // renderVals() in design_handoff_nitida_redesign/Nitida Site Mockups.dc.html.
 // See redesign-spec.md §Data for the proof -> {label, slug} mapping.
 
+import type { Lang } from '../i18n';
+
 export interface Service {
   kind: string;
   // May contain <br> to force a two-line break (titles are balanced at two lines); rendered with set:html.
@@ -93,4 +95,66 @@ export const needs: string[] = [
   'Cleanup & rescue',
   'Hosting & care',
   'Other',
+];
+
+// Portuguese copy for the cards, same order as `services`. `long` and `stack`
+// aren't rendered anywhere, so they stay English only.
+const servicesPt: Pick<Service, 'kind' | 'title' | 'line' | 'items'>[] = [
+  {
+    kind: 'CRIAR',
+    title: 'WordPress, SPAs<br> e Web Design',
+    line: 'Temas e plugins feitos para a sua marca, em vez de um template esticado até servir.',
+    items: ['Tema à medida a partir do design', 'Blocos fáceis de editar', 'Desenvolvimento de plugins'],
+  },
+  {
+    kind: 'VENDER',
+    title: 'Shopify, WooCommerce<br> e E-commerce',
+    line: 'Lojas que vendem: catálogo, variantes, checkout e as partes aborrecidas bem feitas.',
+    items: ['Desenvolvimento de temas', 'Estrutura de catálogo', 'Checkout e pós-venda'],
+  },
+  {
+    kind: 'OPERAR',
+    title: 'Apps, Integrações<br> e Processos',
+    line: 'Apps web, portais e as ligações aos sistemas que fazem andar o negócio.',
+    items: ['Apps web e portais', 'APIs e webhooks externos', 'Pagamentos, reservas, sincronização de dados'],
+  },
+  {
+    kind: 'CRESCER',
+    title: 'SEO, Local e Performance',
+    line: 'Um relatório que dá para pôr em prática e, depois, o trabalho que mexe nos números: pesquisa, local e velocidade.',
+    items: ['Auditoria técnica e relatório', 'Core Web Vitals', 'Configuração de Google e analytics'],
+  },
+  {
+    kind: 'EXPANDIR',
+    title: 'IA no Dia a Dia',
+    line: 'Modelos a resolver problemas reais: pesquisa, recomendações e o trabalho repetitivo com conteúdos.',
+    items: ['Pesquisa tolerante a erros', 'Motores de recomendação', 'Tratamento de dados com LLM'],
+  },
+  {
+    kind: 'RESGATAR',
+    title: 'Limpeza e Resgate',
+    line: 'Herdou um projeto a meio, gerado por IA? Transformamo-lo em algo que se pode mesmo lançar.',
+    items: ['Auditoria ao código e parecer escrito', 'Reorganizar, eliminar duplicações, proteger', 'Deploys fiáveis', 'Assumir ou devolver limpo'],
+  },
+  {
+    kind: 'CUIDAR',
+    title: 'Alojamento e Manutenção',
+    line: 'Alojamento gerido, atualizações, backups e monitorização de sites que conhecemos por dentro.',
+    items: ['Alojamento gerido + staging', 'Atualizações e backups', 'Monitorização e suporte com SLA', 'Domínios, email e SSL'],
+  },
+];
+
+export const getServices = (lang: Lang): Service[] =>
+  lang === 'pt' ? services.map((s, i) => ({ ...s, ...servicesPt[i] })) : services;
+
+// Labels for `needs`, same order.
+export const needsPt: string[] = [
+  'Site WordPress',
+  'Loja Shopify',
+  'App ou integração',
+  'SEO, local e performance',
+  'IA no dia a dia',
+  'Limpeza e resgate',
+  'Alojamento e manutenção',
+  'Outro',
 ];

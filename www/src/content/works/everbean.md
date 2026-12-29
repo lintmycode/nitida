@@ -3,6 +3,9 @@ title: "Everbean Kids"
 subtitle: "Children's E-Commerce"
 description: "Premium children's clothing store where customers can become sellers and consign items — age-based shopping, size guidance, automated seller payouts."
 technologies: ["Shopify", "Node.js", "React"]
+pt:
+  subtitle: "Loja online infantil"
+  description: "Loja de roupa de criança premium onde os clientes também podem vender e deixar peças à consignação: compra por idade, guia de tamanhos e pagamentos automáticos a quem vende."
 services: ["shopify", "apps"]
 order: 2
 image: "/media/everbeankids.webp"

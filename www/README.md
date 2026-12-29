@@ -15,6 +15,8 @@ npm run build    # static output in dist/
 | Design tokens (colours, fonts, radii) | `src/styles/_tokens.scss` |
 | Shared styles (base, buttons, header, footer) | `src/styles/_*.scss` |
 | Page styles | `src/styles/_home.scss`, `_services.scss`, `_works.scss`, `_about.scss`, `_contact.scss` |
+| Languages: URLs and shared strings | `src/i18n/index.ts` |
+| Page content, both languages | `src/views/*.astro` (`src/pages/` only wraps them) |
 | Services copy and contact "needs" list | `src/data/services.ts` |
 | Portfolio entries | `src/content/works/*.md` (schema in `src/content/config.ts`) |
 | Contact form (Contact and Home) | `src/components/ContactForm.astro` |
@@ -26,7 +28,7 @@ npm run build    # static output in dist/
 
 ## Adding a work
 
-1. Add `src/content/works/<slug>.md` with `title`, `subtitle`, `description`, `technologies`, `services` (any of `wordpress`, `shopify`, `seo`, `brand`, `apps`), `order`, `image`, `backgroundPosition` and `link: [url, label]`.
+1. Add `src/content/works/<slug>.md` with `title`, `subtitle`, `description`, `technologies`, `services` (any of `wordpress`, `shopify`, `seo`, `brand`, `apps`), `order`, `image`, `backgroundPosition` and `link: [url, label]`, plus a `pt:` block with the Portuguese `subtitle` and `description` (required).
 2. Put a 900×517 screenshot in `public/media/`. For sharp high-DPI display, also add `<name>@2x.webp` at 1800×1033.
 3. To show it on the home page, add `highlight: <number>`. The lowest number gets the big card; remove the line to take it out.
 
@@ -41,3 +43,4 @@ npm run build    # static output in dist/
 | 2026-12-02 | Está Marcado (own booking platform) added to works, second after AHBVVC. |
 | 2026-12-29 | Home: Recent work section below the hero (Está Marcado, Godwit, AHBVVC), driven by the new `highlight` field. |
 | 2026-12-29 | Home: Game of Life is a fixed background; short contact form after Recent work, sharing `ContactForm.astro` with the Contact page. |
+| 2026-12-29 | Portuguese version under `/pt/`, with a PT/EN switch in the header. |

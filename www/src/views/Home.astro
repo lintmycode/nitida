@@ -1,0 +1,119 @@
+---
+import Layout from '../components/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Header from '../components/Header.astro';
+import RecentWork from '../components/RecentWork.astro';
+import { useLang } from '../i18n';
+
+// Mockup 2a. Layout is given `stageHeader` so it skips rendering <Header>
+// itself — we render it here, inside `.home-stage`, so it sits over the
+// Game of Life canvas together with the hero and status bar.
+// public/ files aren't hashed by Astro, so bust caches per build; otherwise
+// browsers can pair new HTML with an old cached life.js.
+const buildVersion = Date.now();
+
+const { lang, href } = useLang(Astro.url);
+const copy = {
+  en: {
+    title: 'Sharp work for the web.',
+    lead: 'Custom everything. Web design, websites, apps and workflow integrations — made for your business. With AI built in.',
+    work: 'SEE THE WORK →',
+    services: 'WHAT WE DO',
+    project: 'START A PROJECT',
+    life: "CONWAY'S GAME OF LIFE",
+    gen: 'GEN',
+    control: 'CONTROL',
+    close: 'CLOSE ✕',
+    glider: 'SPAWN GLIDER',
+    contactTitle: 'Got a project in mind?',
+    contactLead: 'A few lines are enough to start. Details can come later.',
+  },
+  pt: {
+    title: 'Trabalho nítido para a web.', // nítido = sharp, and the studio's name
+    lead: 'Tudo à medida. Web design, sites, apps e integrações, feitos para o seu negócio. Com IA de raiz.',
+    work: 'VER TRABALHOS →',
+    services: 'O QUE FAZEMOS',
+    project: 'COMEÇAR UM PROJETO',
+    life: 'JOGO DA VIDA DE CONWAY',
+    gen: 'GER',
+    control: 'CONTROLO',
+    close: 'FECHAR ✕',
+    glider: 'LANÇAR GLIDER',
+    contactTitle: 'Tem um projeto em mente?',
+    contactLead: 'Bastam umas linhas para começar. Os detalhes vêm depois.',
+  },
+}[lang];
+---
+
+<Layout
+  title="NÍTIDA DIGITAL"
+  description={copy.lead}
+  stageHeader
+>
+  <div class="home-stage">
+    <canvas id="life-canvas" class="home-stage__canvas"></canvas>
+
+    <Header />
+
+    <div class="home-hero container">
+      <div class="home-hero__inner">
+        <p class="eyebrow home-hero__eyebrow">NÍTIDA DIGITAL</p>
+        <h1 class="h1 h1--hero home-hero__title">
+          {copy.title}
+        </h1>
+        <p class="home-hero__lead">
+          {copy.lead}
+        </p>
+        <div class="home-hero__actions">
+          <a href={href('works')} class="btn btn--primary">{copy.work}</a>
+          <a href={href('services')} class="btn btn--ink">{copy.services}</a>
+          <a href={href('contact')} class="btn btn--secondary">{copy.project}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-status container">
+      <div class="home-status__left">
+        <span class="home-status__life">
+          <i class="home-status__dot" aria-hidden="true"></i>{copy.life}
+        </span>
+        <span class="home-status__gen">{copy.gen} <b id="life-gen">0</b></span>
+        {/* Styled as a text link, but stays a <button>: it toggles the tray, it doesn't navigate. */}
+        <button
+          type="button"
+          id="life-toggle"
+          class="home-status__toggle"
+          aria-expanded="false"
+          aria-controls="life-tray"
+          data-open={copy.control}
+          data-close={copy.close}
+        >
+          {copy.control}
+        </button>
+        <div class="home-tray" id="life-tray">
+          {/* Generation speed in ms, like the old site's "Interval (ms)" input.
+               Default matches TICK_MS in life.js. */}
+          <label class="home-tray__speed">
+            <span>MS</span>
+            <input type="number" id="life-speed" value="240" min="10" max="1000" step="10" inputmode="numeric" />
+          </label>
+          <button type="button" id="life-glider" class="home-tray__btn">{copy.glider}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <RecentWork />
+
+  <section class="home-contact container" aria-labelledby="home-contact-title">
+    <div class="home-contact__intro">
+      <h2 class="home-contact__title" id="home-contact-title">{copy.contactTitle}</h2>
+      <p class="home-contact__lead">{copy.contactLead}</p>
+    </div>
+    <div class="contact__form-card">
+      <ContactForm short location="home" />
+    </div>
+  </section>
+
+  <script type="module" src={`/life.js?v=${buildVersion}`}></script>
+</Layout>
