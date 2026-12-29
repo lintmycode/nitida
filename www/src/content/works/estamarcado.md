@@ -4,8 +4,8 @@ subtitle: "Product · Booking platform"
 description: "Online booking for barbershops, salons and hairdressers. Each shop gets its own site, and an AI agent that books, moves and cancels appointments on the site and on WhatsApp, then answers the owner's \"how's tomorrow looking?\" too."
 technologies: ["Astro", "Node.js", "AI Agent", "Easy!Appointments"]
 pt:
-  subtitle: "Produto · Plataforma de marcações"
-  description: "Marcações online para barbearias, salões e cabeleireiros. Cada loja tem o seu site e um agente de IA que marca, altera e cancela no site e no WhatsApp, e ainda responde ao dono quando pergunta «como está o dia de amanhã?»."
+  subtitle: "Produto · Marcações online"
+  description: "Marcações online para barbearias, salões e cabeleireiros. Cada casa fica com o seu site e com um agente de IA que marca, muda e cancela, no site e no WhatsApp. E quando o dono pergunta «como está amanhã?», também responde."
   technologies: ["Astro", "Node.js", "Agente de IA", "Easy!Appointments"]
 services: ["apps"]
 featured: true

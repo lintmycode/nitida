@@ -5,7 +5,7 @@ description: "Is filling up in Spain worth the drive? Finds the cheapest full ta
 technologies: ["Astro", "Node.js", "Google Maps Platform"]
 pt:
   subtitle: "Produto · App web"
-  description: "Compensa ir abastecer a Espanha? Encontra o depósito cheio mais barato perto de si, em Portugal e do outro lado da fronteira, contando com o combustível da viagem de ida e volta. Preços oficiais dos dois países, percursos sem portagens e uma resposta direta."
+  description: "Compensa ir atestar a Espanha? Esta app descobre onde sai mais barato encher o depósito, cá e do outro lado da fronteira, já a contar com o combustível da viagem. Preços oficiais e atualizados dos dois países, percursos sem portagens e uma resposta clara."
 services: ["apps"]
 featured: true
 # NÍTIDA's own product, grouped with Godwit (-2) ahead of CINCA (-1);

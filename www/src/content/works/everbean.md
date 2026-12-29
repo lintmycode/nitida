@@ -5,7 +5,7 @@ description: "Premium children's clothing store where customers can become selle
 technologies: ["Shopify", "Node.js", "React"]
 pt:
   subtitle: "Loja online infantil"
-  description: "Loja de roupa de criança premium onde os clientes também podem vender e deixar peças à consignação: compra por idade, guia de tamanhos e pagamentos automáticos a quem vende."
+  description: "Roupa de criança de gama alta, numa loja onde os clientes também podem vender, deixando peças à consignação. Compra por idade, ajuda com os tamanhos e pagamentos automáticos a quem vende."
 services: ["shopify", "apps"]
 order: 2
 image: "/media/everbeankids.webp"

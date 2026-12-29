@@ -5,7 +5,7 @@ description: "Tour booking for WooCommerce. Trip pages, departures and seats, so
 technologies: ["WordPress", "WooCommerce", "PHP"]
 pt:
   subtitle: "Produto · Plugin WordPress"
-  description: "Reservas de viagens para WooCommerce. Páginas de viagem, partidas e lugares, vendidos na loja do próprio operador, sem plataformas a cobrar comissão. Grátis no WordPress.org, Pro para quem tem mais movimento."
+  description: "Reservas de viagens para WooCommerce. Páginas de viagem, partidas e lugares, tudo vendido na loja do próprio operador e sem comissões para plataformas. Grátis no WordPress.org, com versão Pro para quem tem mais movimento."
 services: ["wordpress", "apps"]
 featured: true
 # NÍTIDA's own product (approved on WordPress.org 2026-11): after the two most recent launches (-4, -3),

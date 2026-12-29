@@ -5,7 +5,7 @@ description: "Digital catalogue and newsletter system for a record dealer: brows
 technologies: ["Web Design", "Custom Development", "Newsletter System"]
 pt:
   subtitle: "Catálogo de discos e newsletter"
-  description: "Catálogo digital e newsletter para um vendedor de discos: pesquisa de milhares de discos por artista, álbum ou número de catálogo e envio das novidades aos subscritores."
+  description: "Catálogo online e newsletter de um vendedor de discos: milhares de discos para pesquisar por artista, álbum ou número de catálogo, e as novidades por email para quem subscreve."
   technologies: ["Web Design", "Desenvolvimento à medida", "Sistema de newsletter"]
 services: ["apps"]
 order: 8

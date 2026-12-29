@@ -4,8 +4,8 @@ subtitle: "Adventure Travel Platform"
 description: "Adventure travel booking: trip scheduling, destination filtering, group management and a seamless booking experience."
 technologies: ["WordPress", "WooCommerce", "Custom Theme and Plugin Development"]
 pt:
-  subtitle: "Plataforma de viagens de aventura"
-  description: "Reservas de viagens de aventura: calendário de viagens, filtros por destino, gestão de grupos e uma reserva sem complicações."
+  subtitle: "Viagens de aventura"
+  description: "Reservas de viagens de aventura: calendário de partidas, filtros por destino, gestão de grupos e um processo de reserva simples."
   technologies: ["WordPress", "WooCommerce", "Tema e plugin à medida"]
 services: ["wordpress", "apps"]
 featured: true

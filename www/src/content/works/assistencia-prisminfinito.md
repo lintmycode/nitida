@@ -5,7 +5,7 @@ description: "Dedicated support and repair portal handling service requests, war
 technologies: ["WordPress", "Custom Theme Development"]
 pt:
   subtitle: "Portal de assistência"
-  description: "Portal dedicado à assistência e reparação: pedidos de serviço, garantias e apoio técnico, separado do site principal da marca."
+  description: "Um portal só para assistência e reparações: pedidos de intervenção, garantias e apoio técnico, à parte do site principal."
   technologies: ["WordPress", "Tema à medida"]
 services: ["wordpress"]
 featured: true

@@ -5,7 +5,7 @@ description: "Custom-designed, multilingual product catalogue for CINCA, a Portu
 technologies: ["Web Design", "WordPress", "Theme and Plugin Development"]
 pt:
   subtitle: "Catálogo de cerâmica"
-  description: "Catálogo de produtos multilingue, desenhado à medida para a CINCA, fabricante português de revestimentos cerâmicos que trabalha com profissionais em mais de 60 mercados. Tema WordPress próprio, milhares de referências, coleções com filtros, área para profissionais e biblioteca de downloads."
+  description: "Catálogo multilingue, desenhado à medida para a CINCA, fabricante português de cerâmica que trabalha com profissionais em mais de 60 mercados. Tema WordPress próprio, milhares de referências, coleções com filtros, área para profissionais e biblioteca de downloads."
   technologies: ["Web Design", "WordPress", "Tema e plugin à medida"]
 services: ["wordpress", "apps"]
 featured: true

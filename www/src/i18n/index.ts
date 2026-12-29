@@ -12,7 +12,7 @@ export const routes = {
   home: { en: '/', pt: '/pt/' },
   services: { en: '/services/', pt: '/pt/servicos/' },
   works: { en: '/works/', pt: '/pt/trabalhos/' },
-  about: { en: '/about/', pt: '/pt/sobre/' },
+  about: { en: '/about/', pt: '/pt/quem-somos/' },
   contact: { en: '/contact/', pt: '/pt/contacto/' },
   privacy: { en: '/privacy/', pt: '/pt/privacidade/' },
 } as const;
@@ -24,8 +24,7 @@ const ui = {
     htmlLang: 'en',
     ogLocale: 'en_GB',
     nav: { label: 'Primary', services: 'SERVICES', works: 'WORKS', about: 'ABOUT', menu: 'MENU', contact: 'CONTACT US' },
-    // The switch shows the other language, written in that language.
-    switchTo: { short: 'PT', label: 'Ver em português' },
+    switchLabel: 'PT, ver em português', // written in the language it leads to
     footer: {
       home: 'NÍTIDA home',
       tagline: 'Digital work for clients with a vision.',
@@ -71,21 +70,21 @@ const ui = {
   pt: {
     htmlLang: 'pt-PT',
     ogLocale: 'pt_PT',
-    nav: { label: 'Principal', services: 'SERVIÇOS', works: 'TRABALHOS', about: 'SOBRE', menu: 'MENU', contact: 'CONTACTE-NOS' },
-    switchTo: { short: 'EN', label: 'View in English' },
+    nav: { label: 'Principal', services: 'SERVIÇOS', works: 'TRABALHOS', about: 'QUEM SOMOS', menu: 'MENU', contact: 'FALE CONNOSCO' },
+    switchLabel: 'EN, view in English',
     footer: {
       home: 'NÍTIDA, página inicial',
-      tagline: 'Trabalho digital para clientes com visão.',
-      nav: 'Navegação',
+      tagline: 'Trabalho digital para quem sabe o que quer.',
+      nav: 'Páginas',
       connect: 'Contactos',
       services: 'Serviços',
       works: 'Trabalhos',
-      about: 'Sobre',
-      contact: 'Contacto',
+      about: 'Quem somos',
+      contact: 'Fale connosco',
       privacy: 'Privacidade',
     },
     consent: {
-      text: 'Cookies? Só o Google Analytics, para sabermos se isto funciona. Sem publicidade.',
+      text: 'Cookies? Só os do Google Analytics, para percebermos se isto funciona. Publicidade, nenhuma.',
       more: 'Saber mais',
       decline: 'Recusar',
       accept: 'Aceitar',
@@ -97,22 +96,22 @@ const ui = {
       emailPlaceholder: 'nome@empresa.pt',
       needs: 'Do que precisa?',
       project: 'O projeto',
-      projectPlaceholder: 'O que é, para quem é e o que está a atrapalhar.',
+      projectPlaceholder: 'O que quer fazer, para quem, e o que tem atrapalhado.',
       help: 'Como podemos ajudar?',
-      helpPlaceholder: 'Um site novo, uma app, algo que precisa de arranjo?',
-      submit: 'ENVIAR PEDIDO →',
-      smallPrint: 'SEM NEWSLETTER. SEM SPAM.',
+      helpPlaceholder: 'Um site novo, uma app, alguma coisa para arranjar?',
+      submit: 'ENVIAR MENSAGEM →',
+      smallPrint: 'SEM NEWSLETTERS NEM SPAM.',
       script: {
-        nameMissing: 'Escreva o seu nome.',
-        emailMissing: 'Escreva o seu email.',
-        emailInvalid: 'Escreva um email válido.',
-        projectMissing: 'Escreva umas palavras sobre o projeto.',
+        nameMissing: 'Falta o nome.',
+        emailMissing: 'Falta o email.',
+        emailInvalid: 'Este email não parece estar certo.',
+        projectMissing: 'Escreva pelo menos uma linha.',
         sending: 'A ENVIAR…',
-        sent: 'Mensagem enviada. Falamos em breve.',
-        failed: 'Não foi possível enviar. Tente de novo ou escreva para info@nitida.pt.',
+        sent: 'Mensagem enviada. Obrigado, falamos em breve.',
+        failed: 'A mensagem não seguiu. Tente outra vez ou escreva para info@nitida.pt.',
       },
     },
-    homepageOf: (title: string) => `Página inicial de ${title}`,
+    homepageOf: (title: string) => `Página inicial do site ${title}`,
   },
 };
 
@@ -123,7 +122,6 @@ export function useLang(url: URL) {
   const route = (Object.keys(routes) as Route[]).find((r) => routes[r][lang] === path);
   return {
     lang,
-    other,
     t: ui[lang],
     href: (r: Route) => routes[r][lang],
     // null on pages with no translation

@@ -4,8 +4,8 @@ subtitle: "Law Practice Landing Page"
 description: "Conversion-focused landing page for a Portuguese law practice, with on-page SEO and structured data built in to attract clients organically."
 technologies: ["Landing page", "SEO"]
 pt:
-  subtitle: "Landing page de advocacia"
-  description: "Landing page para um escritório de advocacia português, pensada para gerar contactos, com SEO e dados estruturados de raiz para atrair clientes de forma orgânica."
+  subtitle: "Site de advocacia"
+  description: "Uma landing page para um escritório de advocacia português, feita para gerar contactos. Com SEO e dados estruturados desde o início, para chegar a clientes através das pesquisas."
 services: ["seo"]
 featured: true
 order: 7

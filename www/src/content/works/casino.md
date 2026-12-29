@@ -5,7 +5,7 @@ description: "Cultural events platform for one of North Portugal's premier venue
 technologies: ["WordPress", "Custom Theme Development", "Web Design"]
 pt:
   subtitle: "Agenda cultural"
-  description: "Plataforma de eventos culturais de uma das principais salas do Norte de Portugal: agenda, várias categorias e informação sobre o espaço."
+  description: "A agenda de uma das salas de referência do Norte do país, com os eventos arrumados por categoria e toda a informação sobre o espaço."
   technologies: ["WordPress", "Tema à medida", "Web Design"]
 services: ["wordpress"]
 order: 3

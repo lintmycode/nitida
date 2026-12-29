@@ -4,8 +4,8 @@ subtitle: "Expert Marketplace Platform"
 description: "Expert marketplace for Centific, a US multinational, built pixel-perfect from the client's Figma designs: project matching across 40+ expert domains, application workflows and a global expert community."
 technologies: ["Figma to WordPress", "Custom Theme Development"]
 pt:
-  subtitle: "Marketplace de especialistas"
-  description: "Marketplace de especialistas para a Centific, uma multinacional americana, construído ao pixel a partir dos designs do cliente em Figma: projetos em mais de 40 áreas, processos de candidatura e uma comunidade global de especialistas."
+  subtitle: "Plataforma para especialistas"
+  description: "Plataforma da Centific, uma multinacional americana, que liga especialistas a projetos em mais de 40 áreas. Construída ao pixel a partir do Figma do cliente, com processo de candidatura e uma comunidade espalhada pelo mundo."
   technologies: ["Figma para WordPress", "Tema à medida"]
 services: ["wordpress", "apps"]
 featured: true

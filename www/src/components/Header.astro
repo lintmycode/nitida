@@ -13,7 +13,7 @@ interface Props {
 
 const { active = null } = Astro.props;
 
-const { t, href, other, switchHref } = useLang(Astro.url);
+const { lang, t, href, switchHref } = useLang(Astro.url);
 
 const links = [
   { key: 'services', href: href('services'), label: t.nav.services },
@@ -40,22 +40,27 @@ const links = [
           </a>
         ))
       }
-      <a
-        href={switchHref}
-        class="site-header__link site-header__lang"
-        hreflang={other}
-        lang={other}
-        aria-label={t.switchTo.label}
-        data-set-lang={other}
-      >
-        {t.switchTo.short}
-      </a>
       {/* Mobile-only copy of the header CTA: on phones the CTA lives in the
           menu panel instead of the header row (see _header.scss). */}
       <a href={href('contact')} class="btn btn--primary site-header__nav-cta">{t.nav.contact}</a>
     </nav>
 
     <div class="site-header__actions">
+      {/* PT / EN, as on maumarketing.pt: the current language is marked, the
+          other links to the same page. Sits outside the nav so it stays
+          visible on phones, next to MENU. */}
+      <span class="site-header__lang">
+        {(['pt', 'en'] as const).map((l, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {l === lang ? (
+              <span class="is-on" aria-current="true">{l.toUpperCase()}</span>
+            ) : (
+              <a href={switchHref} hreflang={l} lang={l} aria-label={t.switchLabel} data-set-lang={l}>{l.toUpperCase()}</a>
+            )}
+          </>
+        ))}
+      </span>
       <button
         type="button"
         class="site-header__menu"

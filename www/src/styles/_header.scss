@@ -61,6 +61,40 @@
   gap: 12px;
 }
 
+// Language switch: PT / EN, current one bold, the other quieter.
+.site-header__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: 8px 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.7); // still AA on --blue
+
+  a,
+  .is-on {
+    padding: 12px 4px; // comfortable tap area
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .is-on {
+    color: var(--ink);
+    font-weight: 700;
+  }
+}
+
 // Nav CTA is a smaller button than the general primary (radius 4, not 5;
 // tighter padding) — see README "Radius: 4px: nav CTA, small buttons…".
 .site-header__cta {

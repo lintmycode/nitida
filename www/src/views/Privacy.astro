@@ -48,32 +48,32 @@ const sectionsEn = [
 const { lang } = useLang(Astro.url);
 const sectionsPt = [
   {
-    h: 'Quem trata os dados',
+    h: 'Quem é responsável pelos dados',
     p: `NÍTIDA DIGITAL. Contacto: ${mail}.`,
   },
   {
     h: 'Que dados recolhemos',
-    p: 'O que nos dá no formulário de contacto: nome, email, as necessidades que assinala e a sua mensagem. Se aceitar cookies, o Google Analytics recolhe dados de utilização: páginas vistas, de onde veio, dispositivo e localização aproximada. Não usamos cookies de publicidade.',
+    p: 'Os que escreve no formulário de contacto: nome, email, as opções que assinala e a mensagem. Se aceitar cookies, o Google Analytics recolhe também dados de utilização: páginas vistas, de onde veio, dispositivo e localização aproximada. Não usamos cookies de publicidade.',
   },
   {
     h: 'Para que servem',
-    p: 'Responder à sua mensagem, preparar propostas, prestar os serviços que contratar e, se aceitar cookies, perceber como o site é usado. Nunca vendemos dados a ninguém.',
+    p: 'Para responder à sua mensagem, preparar propostas, prestar os serviços que contratar e, se aceitar cookies, perceber como o site é usado. Não vendemos dados a ninguém.',
   },
   {
     h: 'Base legal',
-    p: 'O seu consentimento (quando envia o formulário ou aceita cookies) e diligências pré-contratuais feitas a seu pedido, nos termos do RGPD.',
+    p: 'O seu consentimento, quando envia o formulário ou aceita cookies, e as diligências pré-contratuais feitas a seu pedido, nos termos do RGPD.',
   },
   {
-    h: 'Durante quanto tempo os guardamos',
-    p: 'Até 24 meses após o último contacto. Se se tornar cliente, durante o contrato e os prazos legais aplicáveis (por exemplo, fiscais). Os dados do Google Analytics são guardados durante 2 meses.',
+    h: 'Quanto tempo os guardamos',
+    p: 'Até 24 meses depois do último contacto. Se se tornar cliente, enquanto durar o contrato e pelos prazos que a lei exige (os fiscais, por exemplo). Os dados do Google Analytics ficam guardados 2 meses.',
   },
   {
     h: 'Com quem os partilhamos',
-    p: 'EmailJS, que envia as mensagens do formulário (serviço sediado fora da UE); Google, através do Google Analytics, apenas se aceitar cookies (pode transferir dados para fora da UE); o nosso fornecedor de email; a Cloudflare, que protege e entrega o site; e o alojamento do site. As fontes do site são carregadas pelo Google Fonts, por isso o seu endereço IP é visível para a Google.',
+    p: 'Com a EmailJS, que envia as mensagens do formulário (um serviço com sede fora da UE); com a Google, através do Google Analytics e só se aceitar cookies (pode transferir dados para fora da UE); com o nosso fornecedor de email; com a Cloudflare, que protege e entrega o site; e com o serviço de alojamento. As fontes do site vêm do Google Fonts, por isso a Google vê o seu endereço IP.',
   },
   {
     h: 'Cookies',
-    p: 'Usamos apenas os cookies do Google Analytics (_ga e _ga_*, até 2 anos), e só depois de os aceitar no aviso. A sua escolha fica guardada no navegador e pode alterá-la em qualquer altura em “Cookies”, no rodapé. Se mudar de idioma, um cookie (lang, 1 ano) guarda essa escolha; serve apenas para isso, por isso não precisa de consentimento. A página inicial abre em português para quem está em Portugal: o país é obtido a partir do endereço IP, através da Cloudflare, e não o guardamos para este fim.',
+    p: 'Só usamos os cookies do Google Analytics (_ga e _ga_*, até 2 anos), e só depois de os aceitar no aviso. A sua escolha fica guardada no navegador e pode mudá-la quando quiser em “Cookies”, no rodapé. Se trocar de idioma, um cookie (lang, 1 ano) guarda essa preferência; como só serve para isso, não precisa de consentimento. A página inicial abre em português para quem está em Portugal: o país é obtido a partir do endereço IP, através da Cloudflare, e não o guardamos para este fim.',
   },
   {
     h: 'Os seus direitos',
@@ -92,10 +92,10 @@ const copy = {
   },
   pt: {
     metaTitle: 'Privacidade - NÍTIDA DIGITAL',
-    description: 'Que dados recolhemos, para que servem, com quem os partilhamos e quais são os seus direitos.',
+    description: 'Que dados recolhemos, para que servem, com quem os partilhamos e que direitos tem.',
     updated: 'ATUALIZADO A 29/12/2026',
     title: 'Privacidade',
-    lead: 'A parte aborrecida. Mas é importante, por isso está aqui.',
+    lead: 'A parte chata. Mas é importante, por isso cá está.',
     sections: sectionsPt,
   },
 }[lang];
